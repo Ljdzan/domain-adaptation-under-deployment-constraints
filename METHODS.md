@@ -19,7 +19,7 @@ An em dash in the code column means that an author- or institution-maintained im
 | DIRT-T | 2018 | [16] (`ref15`) | Decision-boundary refinement | [A DIRT-T Approach to Unsupervised Domain Adaptation](https://arxiv.org/abs/1802.08735) | - |
 | DSN | 2016 | [17] (`ref78`) | Shared/private representations | *Domain Separation Networks* | - |
 | OT for DA | 2016 | [18] (`ref16`) | Optimal-transport UDA | *Optimal Transport for Domain Adaptation* | - |
-| DeepJDOT | 2018 | [19] (`ref17`) | Deep optimal transport | *DeepJDOT: Deep Joint Distribution Optimal Transport for Unsupervised Domain Adaptation* | - |
+| DeepJDOT | 2018 | [19] (`ref17`) | Deep optimal transport | [DeepJDOT: Deep Joint Distribution Optimal Transport for Unsupervised Domain Adaptation](https://arxiv.org/abs/1803.10081) | [bbdamodaran/deepJDOT](https://github.com/bbdamodaran/deepJDOT) |
 | AdaBN | 2018 | [104] (`ref101`) | Normalization-statistics adaptation | *Adaptive Batch Normalization for Practical Domain Adaptation* | - |
 | GFK | 2012 | [106] (`ref95`) | Subspace/geodesic alignment | *Geodesic Flow Kernel for Unsupervised Domain Adaptation* | - |
 | Subspace Alignment | 2013 | [107] (`ref96`) | Subspace alignment | *Unsupervised Visual Domain Adaptation Using Subspace Alignment* | - |
@@ -29,7 +29,7 @@ An em dash in the code column means that an author- or institution-maintained im
 | DA Faster R-CNN | 2018 | [111] (`ref102`) | Object detection | [Domain Adaptive Faster R-CNN for Object Detection in the Wild](https://openaccess.thecvf.com/content_cvpr_2018/html/Chen_Domain_Adaptive_Faster_CVPR_2018_paper.html) | [yuhuayc/da-faster-rcnn](https://github.com/yuhuayc/da-faster-rcnn) |
 | FCNs in the Wild | 2018 | [112] (`ref103`) | Semantic segmentation | *Fully Convolutional Adaptation Networks for Semantic Segmentation* | - |
 | SSRT | 2022 | [113] (`ref106`) | Transformer UDA | [Safe Self-Refinement for Transformer-Based Domain Adaptation](https://openaccess.thecvf.com/content/CVPR2022/html/Sun_Safe_Self-Refinement_for_Transformer-Based_Domain_Adaptation_CVPR_2022_paper.html) | [tsun/SSRT](https://github.com/tsun/SSRT) |
-| DRCN | 2016 | [114] (`ref100`) | Reconstruction-classification UDA | *Deep Reconstruction-Classification Networks for Unsupervised Domain Adaptation* | - |
+| DRCN | 2016 | [114] (`ref100`) | Reconstruction-classification UDA | [Deep Reconstruction-Classification Networks for Unsupervised Domain Adaptation](https://arxiv.org/abs/1607.03516) | [ghif/drcn](https://github.com/ghif/drcn) |
 | ADVENT | 2019 | [115] (`ref104`) | Output-space segmentation UDA | [ADVENT: Adversarial Entropy Minimization for Domain Adaptation in Semantic Segmentation](https://openaccess.thecvf.com/content_CVPR_2019/html/Vu_ADVENT_Adversarial_Entropy_Minimization_for_Domain_Adaptation_in_Semantic_Segmentation_CVPR_2019_paper.html) | [valeoai/ADVENT](https://github.com/valeoai/ADVENT) |
 | CaCo | 2022 | [116] (`ref105`) | Category contrast | [Category Contrast for Unsupervised Domain Adaptation in Visual Tasks](https://openaccess.thecvf.com/content/CVPR2022/html/Huang_Category_Contrast_for_Unsupervised_Domain_Adaptation_in_Visual_Tasks_CVPR_2022_paper.html) | [jxhuang0508/CaCo](https://github.com/jxhuang0508/CaCo) |
 | CFA | 2022 | [117] (`ref107`) | Test-time class-conditional alignment | [Robustifying Vision Transformer without Retraining from Scratch by Test-Time Class Conditional Feature Alignment](https://www.ijcai.org/proceedings/2022/141) | [kojima-takeshi188/CFA](https://github.com/kojima-takeshi188/CFA) |
@@ -61,7 +61,7 @@ An em dash in the code column means that an author- or institution-maintained im
 | Method | Year | Ref. | Primary setting | Paper | Official code/project |
 |---|---:|---:|---|---|---|
 | SHOT | 2020 | [24] (`ref24`) | Closed-set SFDA | [Do We Really Need to Access the Source Data? Source Hypothesis Transfer for Unsupervised Domain Adaptation](https://proceedings.mlr.press/v119/liang20a.html) | [tim-learn/SHOT](https://github.com/tim-learn/SHOT) |
-| Universal SFDA | 2020 | [25] (`ref25`) | Universal SFDA | *Universal Source-Free Domain Adaptation* | - |
+| Universal SFDA | 2020 | [25] (`ref25`) | Universal SFDA | [Universal Source-Free Domain Adaptation](https://openaccess.thecvf.com/content_CVPR_2020/html/Kundu_Universal_Source-Free_Domain_Adaptation_CVPR_2020_paper.html) | [val-iisc/usfda](https://github.com/val-iisc/usfda) (archived project redirect) |
 | SFDA for semantic segmentation | 2021 | [26] (`ref26`) | Segmentation SFDA | [Source-Free Domain Adaptation for Semantic Segmentation](https://arxiv.org/abs/2103.16372) | - |
 | Uncertainty-controlled SFDA | 2025 | [27] (`ref28`) | SFDA/uncertainty control | *Revisiting Source-Free Domain Adaptation: a New Perspective via Uncertainty Control* | - |
 | LEAD | 2024 | [77] (`ref71`) | Universal SFDA | *LEAD: Learning Decomposition for Source-Free Universal Domain Adaptation* | - |
@@ -89,9 +89,9 @@ An em dash in the code column means that an author- or institution-maintained im
 | Cross-device collaborative TTA | 2024 | [85] (`ref94`) | Distributed TTA | *Cross-Device Collaborative Test-Time Adaptation* | - |
 | L-TTA | 2024 | [105] (`ref140`) | Lightweight stem-layer TTA | [L-TTA: Lightweight Test-Time Adaptation Using a Versatile Stem Layer](https://proceedings.neurips.cc/paper_files/paper/2024/hash/458d9f2dd5c7565af60143630dc62f10-Abstract-Conference.html) | [janus103/L_TTA](https://github.com/janus103/L_TTA) |
 | TTT-MAE | 2022 | [136] (`ref122`) | Masked-autoencoder TTT | [Test-Time Training with Masked Autoencoders](https://yossigandelsman.github.io/ttt_mae/index.html) | [yossigandelsman/test_time_training_mae](https://github.com/yossigandelsman/test_time_training_mae) |
-| Self-ensembling DA | 2018 | [138] (`ref83`) | Teacher-student consistency | *Self-Ensembling for Visual Domain Adaptation* | - |
-| FOA | 2024 | [143] (`ref151`) | Forward-only TTA | *Test-Time Model Adaptation with Only Forward Passes* | - |
-| SNAP | 2025 | [144] (`ref152`) | Sparse-update/low-latency TTA | *SNAP: Low-Latency Test-Time Adaptation with Sparse Updates* | - |
+| Self-ensembling DA | 2018 | [138] (`ref83`) | Teacher-student consistency | [Self-Ensembling for Visual Domain Adaptation](https://arxiv.org/abs/1706.05208) | [Britefury/self-ensemble-visual-domain-adapt](https://github.com/Britefury/self-ensemble-visual-domain-adapt) |
+| FOA | 2024 | [143] (`ref151`) | Forward-only TTA | [Test-Time Model Adaptation with Only Forward Passes](https://proceedings.mlr.press/v235/niu24a.html) | [mr-eggplant/FOA](https://github.com/mr-eggplant/FOA) |
+| SNAP | 2025 | [144] (`ref152`) | Sparse-update/low-latency TTA | [SNAP: Low-Latency Test-Time Adaptation with Sparse Updates](https://papers.nips.cc/paper_files/paper/2025/hash/820e42f39773c6cbbd875553db45658f-Abstract-Conference.html) | [chahh9808/SNAP](https://github.com/chahh9808/SNAP) |
 
 ## D. Foundation-model interface adaptation
 

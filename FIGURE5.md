@@ -4,7 +4,7 @@ This page maps the method labels in Figure 5 to the current manuscript bibliogra
 
 | Figure label | Canonical identification | Paradigm | Current manuscript ref. | Primary paper | Official code/project | Note |
 |---|---|---|---:|---|---|---|
-| DANN | Domain-Adversarial Neural Network | A | [12] (`ref11`) | [Domain-Adversarial Training of Neural Networks](https://jmlr.org/papers/v17/15-239.html) | - | Feature-level adversarial alignment |
+| DANN | Domain-Adversarial Neural Network | A | [12] (`ref11`) | [Domain-Adversarial Training of Neural Networks](https://jmlr.org/papers/v17/15-239.html) | [GRAAL-Research experiment code](https://github.com/GRAAL-Research/domain_adversarial_neural_network) | Official shallow experiment implementation |
 | CDAN | Conditional Adversarial Domain Adaptation | A | [14] (`ref13`) | [Paper](https://proceedings.neurips.cc/paper/2018/hash/ab88b15733f543179858600245108dd8-Abstract.html) | [thuml/CDAN](https://github.com/thuml/CDAN) | Conditional adversarial alignment |
 | MCD | Maximum Classifier Discrepancy | A | [15] (`ref14`) | [Paper](https://openaccess.thecvf.com/content_cvpr_2018/html/Saito_Maximum_Classifier_Discrepancy_CVPR_2018_paper.html) | [mil-tokyo/MCD_DA](https://github.com/mil-tokyo/MCD_DA) | Classifier-discrepancy alignment |
 | OpenMax | OpenMax / Open Set Deep Networks | Cross-cutting baseline | [103] (`ref92`) | [Paper](https://openaccess.thecvf.com/content_cvpr_2016/html/Bendale_Towards_Open_Set_CVPR_2016_paper.html) | [abhijitbendale/OSDN](https://github.com/abhijitbendale/OSDN) | Open-set recognition baseline rather than a conventional DA method |
