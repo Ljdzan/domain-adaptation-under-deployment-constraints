@@ -1,0 +1,79 @@
+name: Paper or code link report
+description: Report a broken, redirected, archived, or incorrectly attributed catalogue link.
+title: "[Link report]: "
+labels: ["links", "correction", "triage"]
+body:
+  - type: input
+    id: method_id
+    attributes:
+      label: Stable method ID
+      placeholder: m-example
+    validations:
+      required: true
+
+  - type: dropdown
+    id: link_type
+    attributes:
+      label: Link type
+      options:
+        - Primary paper
+        - Official code repository
+        - Official project page
+        - Figure 5 supporting resource
+    validations:
+      required: true
+
+  - type: input
+    id: current_url
+    attributes:
+      label: Current URL
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: observed_problem
+    attributes:
+      label: Observed problem
+      options:
+        - HTTP 404 or 410
+        - Redirects to unrelated content
+        - Repository is archived
+        - Not author/institution maintained
+        - Paper and code fields are conflated
+        - Metadata changed at the destination
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: checked_date
+    attributes:
+      label: Date checked
+      description: Use YYYY-MM-DD.
+      placeholder: "2026-08-08"
+    validations:
+      required: true
+
+  - type: input
+    id: replacement_url
+    attributes:
+      label: Proposed replacement URL
+      description: Prefer a publisher/conference page or an author/institution-maintained project.
+      placeholder: https://...
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification evidence
+      description: Explain how the replacement was tied to the paper or its authors.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Link policy
+      options:
+        - label: I understand that a third-party reimplementation cannot be labeled as official code without primary evidence.
+          required: true

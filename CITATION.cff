@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this companion method index, please cite the associated survey manuscript."
 title: "Domain Adaptation Under Deployment Constraints: Companion Method Index"
 type: dataset
+version: 1.0.0
 authors:
   - family-names: Liu
     given-names: Jindong
@@ -19,9 +20,10 @@ authors:
   - family-names: Xu
     given-names: Pengfei
     orcid: "https://orcid.org/0000-0001-8701-2669"
-repository-code: "https://github.com/Ljdzan/L"
-url: "https://github.com/Ljdzan/L"
+repository-code: "https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints"
+url: "https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints"
 date-released: 2026-08-08
+license: CC-BY-4.0
 abstract: "A curated public index of domain adaptation methods discussed in the survey Domain Adaptation Under Deployment Constraints: A Unified Four-Axis Space, Evolutionary Paradigms, and System-Level Crises."
 keywords:
   - domain adaptation

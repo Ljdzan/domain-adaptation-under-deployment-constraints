@@ -1,0 +1,83 @@
+name: Validate catalogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "generated/**"
+      - "scripts/**"
+      - "schema/**"
+      - "CITATION.cff"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "data/**"
+      - "generated/**"
+      - "scripts/**"
+      - "schema/**"
+      - "CITATION.cff"
+      - ".github/workflows/validate.yml"
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogue-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Data, bibliography, generated views, and citation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install citation validator
+        run: python -m pip install --disable-pip-version-check "cffconvert==2.0.0"
+
+      - name: Validate catalogue schema and cross-references
+        run: python scripts/validate_data.py
+
+      - name: Validate bibliography mapping
+        run: python scripts/check_bibliography.py
+
+      - name: Validate URL syntax without network access
+        run: python scripts/check_links.py
+
+      - name: Validate CITATION.cff
+        run: cffconvert --validate
+
+      - name: Regenerate catalogue views
+        run: python scripts/generate_markdown.py
+
+      - name: Reject stale generated Markdown
+        run: git diff --exit-code -- generated/METHODS.md generated/FIGURE5.md
+
+  live-links:
+    name: Advisory live-link audit
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probe paper and project links
+        continue-on-error: true
+        run: python scripts/check_links.py --online --strict --workers 16 --timeout 8 --retries 0
