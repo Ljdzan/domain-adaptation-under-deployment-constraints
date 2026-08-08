@@ -1,0 +1,21 @@
+# Figure 5 method mapping
+
+This page maps the method labels in Figure 5 to the current manuscript bibliography and to canonical method names. Reference numbers correspond to the manuscript compiled on 2026-08-04.
+
+| Figure label | Canonical identification | Paradigm | Current manuscript ref. | Primary paper | Official code/project | Note |
+|---|---|---|---:|---|---|---|
+| DANN | Domain-Adversarial Neural Network | A | [12] (`ref11`) | [Domain-Adversarial Training of Neural Networks](https://jmlr.org/papers/v17/15-239.html) | - | Feature-level adversarial alignment |
+| CDAN | Conditional Adversarial Domain Adaptation | A | [14] (`ref13`) | [Paper](https://proceedings.neurips.cc/paper/2018/hash/ab88b15733f543179858600245108dd8-Abstract.html) | [thuml/CDAN](https://github.com/thuml/CDAN) | Conditional adversarial alignment |
+| MCD | Maximum Classifier Discrepancy | A | [15] (`ref14`) | [Paper](https://openaccess.thecvf.com/content_cvpr_2018/html/Saito_Maximum_Classifier_Discrepancy_CVPR_2018_paper.html) | [mil-tokyo/MCD_DA](https://github.com/mil-tokyo/MCD_DA) | Classifier-discrepancy alignment |
+| OpenMax | OpenMax / Open Set Deep Networks | Cross-cutting baseline | [103] (`ref92`) | [Paper](https://openaccess.thecvf.com/content_cvpr_2016/html/Bendale_Towards_Open_Set_CVPR_2016_paper.html) | [abhijitbendale/OSDN](https://github.com/abhijitbendale/OSDN) | Open-set recognition baseline rather than a conventional DA method |
+| CycleGAN | Cycle-Consistent GAN | B | [21] (`ref21`) | [Paper](https://openaccess.thecvf.com/content_ICCV_2017/html/Zhu_Unpaired_Image-To-Image_Translation_ICCV_2017_paper.html) | [pytorch-CycleGAN-and-pix2pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix) | Input-space translation |
+| CyCADA | Cycle-Consistent Adversarial Domain Adaptation | B | [22] (`ref22`) | [Paper](https://proceedings.mlr.press/v80/hoffman18a.html) | [jhoffman/cycada_release](https://github.com/jhoffman/cycada_release) | Task-aware translation and adaptation |
+| SHOT | Source Hypothesis Transfer | C | [24] (`ref24`) | [Paper](https://proceedings.mlr.press/v119/liang20a.html) | [tim-learn/SHOT](https://github.com/tim-learn/SHOT) | Source-free DA |
+| 3C-GAN | Collaborative Class Conditional GAN | B/C hybrid | Not mapped | [Model Adaptation: Unsupervised Domain Adaptation Without Source Data](https://openaccess.thecvf.com/content_CVPR_2020/html/Li_Model_Adaptation_Unsupervised_Domain_Adaptation_Without_Source_Data_CVPR_2020_paper.html) | - | Displayed in Figure 5, but its paper is not mapped to a bibliography entry in the current manuscript snapshot; the displayed [9] corresponds to TCA in the current bibliography |
+| Tent | Fully Test-Time Adaptation by Entropy Minimization | C | [28] (`ref29`) | [Paper](https://openreview.net/forum?id=uXl3bZLkr3c) | [DequanWang/tent](https://github.com/DequanWang/tent) | Test-time entropy minimization |
+| CoTTA | Continual Test-Time Adaptation | C | [29] (`ref30`) | [Paper](https://openaccess.thecvf.com/content/CVPR2022/html/Wang_Continual_Test-Time_Domain_Adaptation_CVPR_2022_paper.html) | [qinenergy/cotta](https://github.com/qinenergy/cotta) | Continual teacher-student adaptation |
+| EATA | Efficient Test-Time Adaptation | C | [30] (`ref31`) | [Paper](https://proceedings.mlr.press/v162/niu22a.html) | [mr-eggplant/EATA](https://github.com/mr-eggplant/EATA) | Canonical acronym is **EATA** |
+| CLIP-TTA | TDA - Efficient Test-Time Adaptation of Vision-Language Models | D | [68] (`ref64`) | [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Karmanov_Efficient_Test-Time_Adaptation_of_Vision-Language_Models_CVPR_2024_paper.html) | [kdiAAA/TDA](https://github.com/kdiAAA/TDA) | `CLIP-TTA` is the figure's descriptive label; the paper's method is TDA |
+| DINO-FT | DINO fine-tuning baseline | D | [139] (`ref149`) | [DINO paper](https://openaccess.thecvf.com/content/ICCV2021/html/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.html) | [facebookresearch/dino](https://github.com/facebookresearch/dino) | A fine-tuning interface over DINO; [139] is the DINO foundation paper, not a standalone algorithm named DINO-FT |
+
+`-` means that an author- or institution-maintained implementation was not verified during curation.

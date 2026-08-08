@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this companion method index, please cite the associated survey manuscript."
+title: "Domain Adaptation Under Deployment Constraints: Companion Method Index"
+type: dataset
+authors:
+  - family-names: Liu
+    given-names: Jindong
+    orcid: "https://orcid.org/0000-0003-1245-4336"
+  - family-names: Ma
+    given-names: Chao
+  - family-names: Liu
+    given-names: Bingyan
+  - family-names: Li
+    given-names: Xiang
+  - family-names: Ju
+    given-names: Jianguo
+  - family-names: Guan
+    given-names: Ziyu
+  - family-names: Xu
+    given-names: Pengfei
+    orcid: "https://orcid.org/0000-0001-8701-2669"
+repository-code: "https://github.com/Ljdzan/L"
+url: "https://github.com/Ljdzan/L"
+date-released: 2026-08-08
+abstract: "A curated public index of domain adaptation methods discussed in the survey Domain Adaptation Under Deployment Constraints: A Unified Four-Axis Space, Evolutionary Paradigms, and System-Level Crises."
+keywords:
+  - domain adaptation
+  - source-free domain adaptation
+  - test-time adaptation
+  - open-world adaptation
+  - vision-language models
+  - computer vision
+preferred-citation:
+  type: article
+  title: "Domain Adaptation Under Deployment Constraints: A Unified Four-Axis Space, Evolutionary Paradigms, and System-Level Crises"
+  authors:
+    - family-names: Liu
+      given-names: Jindong
+    - family-names: Ma
+      given-names: Chao
+    - family-names: Liu
+      given-names: Bingyan
+    - family-names: Li
+      given-names: Xiang
+    - family-names: Ju
+      given-names: Jianguo
+    - family-names: Guan
+      given-names: Ziyu
+    - family-names: Xu
+      given-names: Pengfei
