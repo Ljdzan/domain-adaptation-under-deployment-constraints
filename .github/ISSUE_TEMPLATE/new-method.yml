@@ -14,7 +14,7 @@ body:
     attributes:
       label: Proposed record table
       options:
-        - Named method or cross-mechanism anchor
+        - Named method or contextual entry
         - Supporting resource
         - Benchmark or dataset
         - Figure-label mapping
@@ -57,8 +57,8 @@ body:
   - type: textarea
     id: code_evidence
     attributes:
-      label: Official-code URL and provenance evidence
-      description: Explain how the project is tied to the authors, institution, paper, or official project page. Leave the URL blank if not verified.
+      label: Code/project URL and supporting evidence
+      description: Explain how the project is connected to the authors, institution, paper, or project page. Leave the URL blank if the connection is uncertain.
   - type: checkboxes
     id: scope
     attributes:
@@ -68,5 +68,5 @@ body:
           required: true
         - label: I used the primary paper rather than a secondary list or arbitrary reimplementation.
           required: true
-        - label: I understand that an unverified code link must not be presented as official.
+        - label: I understand that an unverified code link must not be presented as author/project code.
           required: true

@@ -4,10 +4,10 @@ title: "[Link report]: "
 labels: ["links", "correction", "triage"]
 body:
   - type: input
-    id: method_id
+    id: record_id
     attributes:
-      label: Stable method ID
-      placeholder: m-example
+      label: Stable record ID
+      placeholder: m-example, sr-example, bm-example, or ds-example
     validations:
       required: true
 
@@ -17,8 +17,8 @@ body:
       label: Link type
       options:
         - Primary paper
-        - Official code repository
-        - Official project page
+        - Author/project code repository
+        - Paper or project page
         - Figure 5 supporting resource
     validations:
       required: true
@@ -75,5 +75,5 @@ body:
     attributes:
       label: Link policy
       options:
-        - label: I understand that a third-party reimplementation cannot be labeled as official code without primary evidence.
+        - label: I understand that a third-party reimplementation cannot be labeled as author/project code without primary evidence.
           required: true

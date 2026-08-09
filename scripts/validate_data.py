@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate the survey companion catalogue using only the Python standard library.
 
-The four CSV files are the authoritative data sources:
+The four CSV files are the maintained catalogue sources:
 
 * ``data/methods.csv`` contains method-level metadata.
 * ``data/supporting_resources.csv`` separates foundations, theory, and studies.
@@ -440,7 +440,7 @@ def validate_auxiliary_schema_contract(
         return
     if schema.get("x-csv", {}).get("header") != list(expected_header):
         diagnostics.error(
-            f"{path}: x-csv.header must match its authoritative CSV header"
+            f"{path}: x-csv.header must match its source CSV header"
         )
 
 
