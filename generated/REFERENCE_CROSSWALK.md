@@ -2,9 +2,9 @@
 
 # Manuscript reference crosswalk
 
-Current manuscript reference numbers joined to the corresponding catalogue records.
+Manuscript reference numbers joined to the corresponding catalogue records.
 
-**Current manuscript snapshot:** 157 references.
+**Manuscript references mapped:** 157.
 
 | Ref. | BibTeX key | Year | Primary work | Catalogue record(s) |
 |---:|---|---:|---|---|
@@ -164,6 +164,4 @@ Current manuscript reference numbers joined to the corresponding catalogue recor
 | [154] | `ref143` | 2016 | [The SYNTHIA Dataset: A Large Collection of Synthetic Images for Semantic Segmentation of Urban Scenes](https://openaccess.thecvf.com/content_cvpr_2016/html/Ros_The_SYNTHIA_Dataset_CVPR_2016_paper.html) | [SYNTHIA](BENCHMARKS.md#ds-synthia) (benchmark/dataset) |
 | [155] | `ref144` | 2016 | [The Cityscapes Dataset for Semantic Urban Scene Understanding](https://openaccess.thecvf.com/content_cvpr_2016/html/Cordts_The_Cityscapes_Dataset_CVPR_2016_paper.html) | [Cityscapes](BENCHMARKS.md#ds-cityscapes) (benchmark/dataset) |
 | [156] | `ref145` | 2017 | [Deep Hashing Network for Unsupervised Domain Adaptation](https://openaccess.thecvf.com/content_cvpr_2017/html/Venkateswara_Deep_Hashing_Network_CVPR_2017_paper.html) | [Office-Home](BENCHMARKS.md#ds-office-home) (benchmark/dataset) |
-| [157] | `ref138` | 2019 | [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://openreview.net/forum?id=HJz6tiCqYm) | [ImageNet-C](BENCHMARKS.md#bm-imagenet-c) (benchmark/dataset) |
-
-The Figure 5-only 3C-GAN entry has no bibliography key and remains explicit in the method catalogue and source mapping data rather than being assigned a fabricated numeric reference here.
+| [157] | `ref138` | 2019 | [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://openreview.net/forum?id=HJz6tiCqYm) | [CIFAR-10-C / CIFAR-100-C / ImageNet-C](BENCHMARKS.md#bm-imagenet-c) (benchmark/dataset) |

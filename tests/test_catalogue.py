@@ -4,11 +4,13 @@ import csv
 import hashlib
 import html
 import json
+import re
 import subprocess
 import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +111,37 @@ class CatalogueRegressionTests(unittest.TestCase):
         self.assertEqual(manifest["catalogue_counts"]["named_methods"], 92)
         self.assertEqual(manifest["catalogue_counts"]["context_entries"], 10)
 
+    def test_readme_counts_follow_manifest(self) -> None:
+        manifest = json.loads(
+            (ROOT / "metadata" / "manuscript_snapshot.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        counts = manifest["catalogue_counts"]
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        expected = (
+            f"| {counts['named_methods']} named DA methods |",
+            f"| {counts['context_entries']} contextual entries (not counted as methods) "
+            f"and {counts['supporting_resources']} cited supporting works |",
+            f"| {counts['benchmarks']} benchmarks and datasets |",
+            f"({manifest['reference_count']} references)",
+        )
+        for phrase in expected:
+            self.assertIn(phrase, readme)
+
+    def test_manuscript_specific_regressions(self) -> None:
+        glc = self.methods_by_id["m-glc"]
+        self.assertEqual(glc["regime"], "universal_sfda")
+        self.assertEqual(glc["axis_2_source_access"], "source_model_only")
+        self.assertEqual(glc["axis_3_label_space"], "universal")
+        corruptions = next(
+            row for row in self.benchmarks if row["benchmark_id"] == "bm-imagenet-c"
+        )
+        self.assertEqual(
+            corruptions["canonical_name"],
+            "CIFAR-10-C / CIFAR-100-C / ImageNet-C",
+        )
+
     def test_generated_views_are_current(self) -> None:
         completed = subprocess.run(
             [sys.executable, "scripts/generate_markdown.py", "--check"],
@@ -145,6 +178,46 @@ class CatalogueRegressionTests(unittest.TestCase):
                 f"[{name}](SUPPORTING_RESOURCES.md#{row['method_id']}) (context)",
                 crosswalk_page,
             )
+        self.assertIn("Zero-shot domain adaptation", methods_page)
+        self.assertIn("No current bibliography mapping", methods_page)
+
+    def test_local_markdown_links_and_anchors_resolve(self) -> None:
+        link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+        id_pattern = re.compile(r'<a\s+id="([^"]+)"', re.IGNORECASE)
+
+        def anchors(text: str) -> set[str]:
+            result = set(id_pattern.findall(text))
+            for line in text.splitlines():
+                match = re.match(r"^#{1,6}\s+(.+?)\s*#*$", line)
+                if not match:
+                    continue
+                title = re.sub(r"<[^>]+>", "", match.group(1)).strip().lower()
+                slug = re.sub(r"[^\w\- ]", "", title)
+                result.add(re.sub(r"\s+", "-", slug))
+            return result
+
+        failures: list[str] = []
+        for source in ROOT.rglob("*.md"):
+            text = source.read_text(encoding="utf-8")
+            for raw_target in link_pattern.findall(text):
+                target = raw_target.strip().strip("<>")
+                if re.match(r"^(?:https?://|mailto:)", target):
+                    continue
+                target = target.split()[0]
+                path_text, separator, fragment = target.partition("#")
+                path_text = unquote(path_text.split("?", 1)[0])
+                destination = source if not path_text else (source.parent / path_text)
+                destination = destination.resolve()
+                if not destination.is_file():
+                    failures.append(f"{source.relative_to(ROOT)} -> {target}")
+                    continue
+                if separator and fragment and destination.suffix.lower() == ".md":
+                    destination_text = destination.read_text(encoding="utf-8")
+                    if unquote(fragment) not in anchors(destination_text):
+                        failures.append(
+                            f"{source.relative_to(ROOT)} -> missing anchor {target}"
+                        )
+        self.assertEqual(failures, [])
 
     def test_query_tool_filters_manuscript_dimensions(self) -> None:
         completed = subprocess.run(

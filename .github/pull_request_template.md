@@ -1,7 +1,6 @@
 ## Proposed catalogue change
 
-Describe the correction or manuscript-aligned addition and identify the affected
-stable record IDs.
+Describe the correction and identify the affected stable record IDs.
 
 ## Primary evidence
 
@@ -12,7 +11,7 @@ the paper or its authors. State the evidence for that connection.
 
 - Manuscript section/figure/table:
 - Bibliography key:
-- Current numeric reference in the declared snapshot:
+- Current numeric reference:
 - Affected four-axis coordinates or paradigm:
 
 ## Validation checklist
@@ -30,5 +29,5 @@ the paper or its authors. State the evidence for that connection.
 
 ## Notes for maintainers
 
-State any remaining ambiguity, compound-regime classification, archived project,
-or manuscript mapping exception that requires manual review.
+State any remaining uncertainty, archived project, or manuscript-mapping
+exception that requires manual review.

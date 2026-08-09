@@ -16,6 +16,10 @@ setting descriptors are not necessarily mutually exclusive:
 | **3. Label-space relationship** | Closed-set, partial, open-set, or universal/unknown source-target label relation |
 | **4. Target exposure and update protocol** | No-update inference, offline batch, offline limited-round, or online/streaming adaptation |
 
+The four axes describe observability and exposure conditions. Input,
+label-prior, conditional/semantic, label-space, and temporal shifts form a
+separate layer and should not be inferred from a method label.
+
 Two distinctions are central to the catalogue. First, an unlabeled target
 setting does not imply a no-update protocol: target inputs may drive adaptation
 without supplying target labels. Second, a pretrained prior is not equivalent to
@@ -67,6 +71,9 @@ families are reusable and may overlap:
 The families are navigation aids rather than mutually exclusive scientific
 classes. Qualitative deployment cost also depends on the backbone, input,
 hardware, update frequency, retained state, and evaluation protocol.
+A small trainable state does not by itself imply real-time efficiency; the full
+adaptation path, update frequency, and retained state determine deployment
+overhead.
 
 ## Section 5 - Challenges in Compound and Dynamic Deployment
 
@@ -100,6 +107,10 @@ comparison is easier to interpret when it reports:
 - pre-deployment optimization cost and deployment-time adaptation overhead,
   including base versus adaptation-inclusive latency, retained state, and memory
   under the stated hardware and update protocol.
+
+The audit targets coverage gaps, selection-channel mismatch, and metric
+mismatch. Target-label-based selection in strict SFDA or TTA is an oracle upper
+bound rather than deployable evidence.
 
 The repository records method-level catalogue annotations and links to primary
 papers. It does not provide a cross-paper leaderboard or independently reproduce
