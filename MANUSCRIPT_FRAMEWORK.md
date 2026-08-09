@@ -12,7 +12,7 @@ setting descriptors are not necessarily mutually exclusive:
 | Axis | Scope |
 |---|---|
 | **1. Target supervision** | Supervised, few-shot or semi-supervised, weakly supervised, or unlabeled target-side information |
-| **2. Source configuration and accessibility** | Single or multiple sources; access to source data, a released source model, or a pretrained prior |
+| **2. Source configuration and accessibility** | Single or multiple sources; access to source data, a trained source model, or a pretrained prior |
 | **3. Label-space relationship** | Closed-set, partial, open-set, or universal/unknown source-target label relation |
 | **4. Target exposure and update protocol** | No-update inference, offline batch, offline limited-round, or online/streaming adaptation |
 
@@ -63,10 +63,10 @@ families are reusable and may overlap:
 
 | Paradigm | Typical bridge | Typical update interface / retained state | Main deployment concern discussed in the manuscript |
 |---|---|---|---|
-| **A. Statistical and adversarial feature alignment** | Distribution discrepancy, optimal transport, or domain confusion | Encoder, feature extractor, and sometimes classifier | Negative transfer when global alignment is applied under label-space mismatch |
-| **B. Pixel-level and generative transformation** | Translation, cycle/semantic consistency, or generative projection | Generator and task model | Semantic drift, artifacts, and generation cost |
-| **C. Self-referential adaptation** | Entropy, pseudo-labels, consistency, or self-supervision | Normalization parameters/statistics, selected layers, or compact modules; optional teacher, cache, or replay state | Confirmation bias, drift, collapse, and validation without an external anchor |
-| **D. Foundation-model interface adaptation** | Prompt/prototype calibration, contrastive or consistency objectives | Fixed interface, prompts, adapters, prototypes, caches, prompt encoders, or task/mask decoders | Interface sensitivity, calibration, and state contamination |
+| **A. Statistical and Adversarial Feature Alignment** | Distribution discrepancy, optimal transport, or domain confusion | Encoder, feature extractor, and sometimes classifier | Negative transfer when global alignment is applied under label-space mismatch |
+| **B. Pixel-Level and Generative Transformation** | Translation, cycle/semantic consistency, or generative projection | Generator and task model | Semantic drift, artifacts, and generation cost |
+| **C. Self-Referential Adaptation in Source-Free and Test-Time Regimes** | Entropy, pseudo-labels, consistency, or self-supervision | Normalization parameters/statistics, selected layers, or compact modules; optional teacher, cache, or replay state | Confirmation bias, drift, collapse, and validation without an external anchor |
+| **D. Foundation-Model Priors and Interface Adaptation** | Prompt/prototype calibration, contrastive or consistency objectives | Fixed interface, prompts, adapters, prototypes, caches, prompt encoders, or task/mask decoders | Interface sensitivity, calibration, and state contamination |
 
 The families are navigation aids rather than mutually exclusive scientific
 classes. Qualitative deployment cost also depends on the backbone, input,
@@ -112,5 +112,5 @@ The audit targets coverage gaps, selection-channel mismatch, and metric
 mismatch. Target-label-based selection in strict SFDA or TTA is an oracle upper
 bound rather than deployable evidence.
 
-The companion pages link the methods, supporting works, benchmarks, and
-references discussed in the manuscript.
+The companion pages link the methods, supporting works, and benchmarks
+discussed in the manuscript.

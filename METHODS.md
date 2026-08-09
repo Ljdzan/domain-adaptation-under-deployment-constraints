@@ -1,8 +1,8 @@
 # Method catalogue
 
-Named domain adaptation methods discussed in the manuscript, grouped by its four non-exclusive methodological paradigms.
+Domain adaptation methods cited or shown in the manuscript, organized around the four non-exclusive methodological paradigms in Section 4. Methods spanning more than one paradigm are listed separately.
 
-**Named methods:** 92.
+**DA method entries:** 92.
 
 Paradigm and regime labels provide a method-level reading guide rather than a performance ranking. Experiment-specific settings should be checked in the cited paper.
 
@@ -10,13 +10,13 @@ Paradigm and regime labels provide a method-level reading guide rather than a pe
 
 | Section | Entries |
 |---|---:|
-| [A. Statistical and adversarial feature alignment](#a-statistical-and-adversarial-feature-alignment) | 28 |
-| [B. Pixel-level and generative transformation](#b-pixel-level-and-generative-transformation) | 11 |
-| [C. Self-referential adaptation](#c-self-referential-adaptation) | 28 |
-| [D. Foundation-model interface adaptation](#d-foundation-model-interface-adaptation) | 17 |
+| [A. Statistical and Adversarial Feature Alignment](#a-statistical-and-adversarial-feature-alignment) | 28 |
+| [B. Pixel-Level and Generative Transformation](#b-pixel-level-and-generative-transformation) | 11 |
+| [C. Self-Referential Adaptation in Source-Free and Test-Time Regimes](#c-self-referential-adaptation-in-source-free-and-test-time-regimes) | 28 |
+| [D. Foundation-Model Priors and Interface Adaptation](#d-foundation-model-priors-and-interface-adaptation) | 17 |
 | [Methods spanning multiple paradigms](#methods-spanning-multiple-paradigms) | 8 |
 
-## A. Statistical and adversarial feature alignment
+## A. Statistical and Adversarial Feature Alignment
 
 | Method | Year | Regime / task | Manuscript ref. | Primary paper | Code / project |
 |---|---:|---|---|---|---|
@@ -46,26 +46,26 @@ Paradigm and regime labels provide a method-level reading guide rather than a pe
 | **CaCo** | 2022 | Classical UDA<br><sub>Classification</sub> | [116] | [Category Contrast for Unsupervised Domain Adaptation in Visual Tasks](https://openaccess.thecvf.com/content/CVPR2022/html/Huang_Category_Contrast_for_Unsupervised_Domain_Adaptation_in_Visual_Tasks_CVPR_2022_paper.html) | [Code / project](https://github.com/jxhuang0508/CaCo) |
 | **CFA** | 2022 | TTA<br><sub>Classification</sub> | [117] | [Robustifying Vision Transformer without Retraining from Scratch by Test-Time Class Conditional Feature Alignment](https://www.ijcai.org/proceedings/2022/141) | [Code / project](https://github.com/kojima-takeshi188/CFA) |
 | **SSRT** | 2022 | Classical UDA<br><sub>Classification</sub> | [113] | [Safe Self-Refinement for Transformer-Based Domain Adaptation](https://openaccess.thecvf.com/content/CVPR2022/html/Sun_Safe_Self-Refinement_for_Transformer-Based_Domain_Adaptation_CVPR_2022_paper.html) | [Code / project](https://github.com/tsun/SSRT) |
-| **Subspace Identification** | 2023 | Multi-source DA<br><sub>Classification</sub> | [99] | [Subspace Identification for Multi-Source Domain Adaptation](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6cb7246003d556c4d1cbf9c17c392ee3-Abstract-Conference.html) | - |
-| **Hierarchical Masked Dual-Adversarial DA**<br><sub>Also listed as: HMDA</sub> | 2025 | Multi-source DA<br><sub>Classification</sub> | [118] | [Unsupervised Domain Adaptation with Hierarchical Masked Dual-Adversarial Network for End-to-End Classification of Multisource Remote Sensing Data](https://doi.org/10.1109/TGRS.2025.3566305) | - |
+| **SIG**<br><sub>Subspace Identification Guarantee</sub> | 2023 | Multi-source DA<br><sub>Classification</sub> | [99] | [Subspace Identification for Multi-Source Domain Adaptation](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6cb7246003d556c4d1cbf9c17c392ee3-Abstract-Conference.html) | - |
+| **HMDA-DANet**<br><sub>Hierarchical masked dual-adversarial DA network</sub> | 2025 | Multi-source DA<br><sub>Classification</sub> | [118] | [Unsupervised Domain Adaptation with Hierarchical Masked Dual-Adversarial Network for End-to-End Classification of Multisource Remote Sensing Data](https://doi.org/10.1109/TGRS.2025.3566305) | - |
 
-## B. Pixel-level and generative transformation
+## B. Pixel-Level and Generative Transformation
 
 | Method | Year | Regime / task | Manuscript ref. | Primary paper | Code / project |
 |---|---:|---|---|---|---|
-| **CycleGAN** | 2017 | Classical UDA<br><sub>Classification</sub> | [21] | [Unpaired Image-to-Image Translation Using Cycle-Consistent Adversarial Networks](https://openaccess.thecvf.com/content_iccv_2017/html/Zhu_Unpaired_Image-To-Image_Translation_ICCV_2017_paper.html) | [Code / project](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix) |
-| **SimGAN** | 2017 | Simulation-to-real<br><sub>Classification</sub> | [119] | [Learning from Simulated and Unsupervised Images through Adversarial Training](https://doi.org/10.1109/CVPR.2017.241) | - |
+| **CycleGAN** | 2017 | Classical UDA<br><sub>Image-to-image translation</sub> | [21] | [Unpaired Image-to-Image Translation Using Cycle-Consistent Adversarial Networks](https://openaccess.thecvf.com/content_iccv_2017/html/Zhu_Unpaired_Image-To-Image_Translation_ICCV_2017_paper.html) | [Code / project](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix) |
+| **SimGAN** | 2017 | Simulation-to-real<br><sub>Synthetic-image refinement</sub> | [119] | [Learning from Simulated and Unsupervised Images through Adversarial Training](https://doi.org/10.1109/CVPR.2017.241) | - |
 | **CyCADA** | 2018 | Classical UDA<br><sub>Classification</sub> | [22] | [CyCADA: Cycle-Consistent Adversarial Domain Adaptation](https://proceedings.mlr.press/v80/hoffman18a.html) | [Code / project](https://github.com/jhoffman/cycada_release) |
 | **FDA** | 2020 | Classical UDA<br><sub>Semantic segmentation</sub> | [23] | [FDA: Fourier Domain Adaptation for Semantic Segmentation](https://openaccess.thecvf.com/content_CVPR_2020/html/Yang_FDA_Fourier_Domain_Adaptation_for_Semantic_Segmentation_CVPR_2020_paper.html) | [Code / project](https://github.com/YanchaoYang/FDA) |
 | **DDA**<br><sub>Also listed as: Back to the Source</sub> | 2023 | TTA<br><sub>Classification</sub> | [124] | [Back to the Source: Diffusion-Driven Adaptation to Test-Time Corruption](https://openaccess.thecvf.com/content/CVPR2023/html/Gao_Back_to_the_Source_Diffusion-Driven_Adaptation_To_Test-Time_Corruption_CVPR_2023_paper.html) | [Code / project](https://github.com/shiyegao/DDA) |
-| **Diffusion-guided SFDA** | 2024 | SFDA<br><sub>Classification</sub> | [123] | [Source-Free Domain Adaptation with Diffusion-Guided Source Data Generation](https://arxiv.org/abs/2402.04929) | - |
+| **DM-SFDA** | 2024 | SFDA<br><sub>Classification</sub> | [123] | [Source-Free Domain Adaptation with Diffusion-Guided Source Data Generation](https://arxiv.org/abs/2402.04929) | - |
 | **GDA** | 2024 | TTA<br><sub>Classification</sub> | [125] | [GDA: Generalized Diffusion for Robust Test-Time Adaptation](https://openaccess.thecvf.com/content/CVPR2024/html/Tsai_GDA_Generalized_Diffusion_for_Robust_Test-time_Adaptation_CVPR_2024_paper.html) | - |
 | **ML-FSDA** | 2024 | Classical UDA<br><sub>Semantic segmentation</sub> | [133] | [Preserving Label-Related Domain-Specific Information for Cross-Domain Semantic Segmentation](https://doi.org/10.1109/TITS.2024.3386743) | - |
 | **PDA** | 2024 | Classical UDA<br><sub>Semantic segmentation</sub> | [132] | [PDA: Progressive Domain Adaptation for Semantic Segmentation](https://www.sciencedirect.com/science/article/pii/S0950705123009292) | [Code / project](https://github.com/seabearlmx/PDA) |
 | **SDA**<br><sub>Also listed as: Everything to the Synthetic</sub> | 2025 | TTA<br><sub>Classification</sub> | [126] | [Everything to the Synthetic: Diffusion-driven Test-time Adaptation via Synthetic-Domain Alignment](https://openaccess.thecvf.com/content/CVPR2025/html/Guo_Everything_to_the_Synthetic_Diffusion-driven_Test-time_Adaptation_via_Synthetic-Domain_Alignment_CVPR_2025_paper.html) | [Code / project](https://github.com/SHI-Labs/Diffusion-Driven-Test-Time-Adaptation-via-Synthetic-Domain-Alignment) |
-| **Frequency-Adaptive Optical-SAR Hybrid** | 2026 | Classical UDA<br><sub>Re-identification</sub> | [134] | [Frequency-Adaptive Disentanglement and Topological Graph Alignment for Cross-Modal Optical-SAR Ship Re-Identification](https://doi.org/10.1109/JSTARS.2026.3708907) | - |
+| **FD-GA**<br><sub>Frequency-domain decoupling and topological graph alignment</sub> | 2026 | Cross-modal adaptation<br><sub>Re-identification</sub> | [134] | [Frequency-Adaptive Disentanglement and Topological Graph Alignment for Cross-Modal Optical-SAR Ship Re-Identification](https://doi.org/10.1109/JSTARS.2026.3708907) | [Code / project](https://github.com/drickzsy/FD-GA) |
 
-## C. Self-referential adaptation
+## C. Self-Referential Adaptation in Source-Free and Test-Time Regimes
 
 | Method | Year | Regime / task | Manuscript ref. | Primary paper | Code / project |
 |---|---:|---|---|---|---|
@@ -92,13 +92,13 @@ Paradigm and regime labels provide a method-level reading guide rather than a pe
 | **FOA** | 2024 | TTA<br><sub>Classification</sub> | [143] | [Test-Time Model Adaptation with Only Forward Passes](https://proceedings.mlr.press/v235/niu24a.html) | [Code / project](https://github.com/mr-eggplant/FOA) |
 | **L-TTA** | 2024 | TTA<br><sub>Classification</sub> | [105] | [L-TTA: Lightweight Test-Time Adaptation Using a Versatile Stem Layer](https://proceedings.neurips.cc/paper_files/paper/2024/hash/458d9f2dd5c7565af60143630dc62f10-Abstract-Conference.html) | [Code / project](https://github.com/janus103/L_TTA) |
 | **LEAD** | 2024 | Universal SFDA<br><sub>Classification</sub> | [77] | [LEAD: Learning Decomposition for Source-Free Universal Domain Adaptation](https://doi.org/10.1109/CVPR52733.2024.02202) | [Code / project](https://github.com/ispc-lab/LEAD) |
-| **Open-set SFDA**<br><sub>Also listed as: U2K</sub> | 2024 | Open-set DA<br>SFDA<br><sub>Classification</sub> | [49] | [Unveiling the Unknown: Unleashing the Power of Unknown to Known in Open-Set Source-Free Domain Adaptation](https://openaccess.thecvf.com/content/CVPR2024/html/Wan_Unveiling_the_Unknown_Unleashing_the_Power_of_Unknown_to_Known_CVPR_2024_paper.html) | [Code / project](https://github.com/xdwfl/UPUK) |
-| **Versatile Continual TTA Framework**<br><sub>Also listed as: HSG<br>SPA</sub> | 2024 | Continual TTA<br><sub>Classification</sub> | [42] | [A Versatile Framework for Continual Test-Time Domain Adaptation: Balancing Discriminability and Generalizability](https://doi.org/10.1109/CVPR52733.2024.02240) | - |
+| **UPUK**<br><sub>Unveiling the unknown</sub> | 2024 | Open-set DA<br>SFDA<br><sub>Classification</sub> | [49] | [Unveiling the Unknown: Unleashing the Power of Unknown to Known in Open-Set Source-Free Domain Adaptation](https://openaccess.thecvf.com/content/CVPR2024/html/Wan_Unveiling_the_Unknown_Unleashing_the_Power_of_Unknown_to_Known_CVPR_2024_paper.html) | [Code / project](https://github.com/xdwfl/UPUK) |
+| **Versatile Continual TTA Framework** | 2024 | Continual TTA<br><sub>Classification</sub> | [42] | [A Versatile Framework for Continual Test-Time Domain Adaptation: Balancing Discriminability and Generalizability](https://doi.org/10.1109/CVPR52733.2024.02240) | - |
 | **SAR** | 2025 | TTA<br><sub>Classification</sub> | [32] | [Adapt in the Wild: Test-Time Entropy Minimization with Sharpness and Feature Regularization](https://arxiv.org/abs/2509.04977) | [Code / project](https://github.com/mr-eggplant/SAR) |
 | **SNAP** | 2025 | TTA<br><sub>Classification</sub> | [144] | [SNAP: Low-Latency Test-Time Adaptation with Sparse Updates](https://papers.nips.cc/paper_files/paper/2025/hash/820e42f39773c6cbbd875553db45658f-Abstract-Conference.html) | [Code / project](https://github.com/chahh9808/SNAP) |
 | **UCon**<br><sub>Also listed as: Uncertainty-Controlled SFDA</sub> | 2025 | SFDA<br><sub>Classification</sub> | [27] | [Revisiting Source-Free Domain Adaptation: a New Perspective via Uncertainty Control](https://proceedings.iclr.cc/paper_files/paper/2025/hash/e85454a113e8b41e017c81875ae68d47-Abstract-Conference.html) | [Code / project](https://github.com/xugezheng/UCon_SFDA) |
 
-## D. Foundation-model interface adaptation
+## D. Foundation-Model Priors and Interface Adaptation
 
 | Method | Year | Regime / task | Manuscript ref. | Primary paper | Code / project |
 |---|---:|---|---|---|---|
@@ -115,7 +115,7 @@ Paradigm and regime labels provide a method-level reading guide rather than a pe
 | **ULDA**<br><sub>Also listed as: Unified Language-Driven ZSDA</sub> | 2024 | Zero-shot domain adaptation<br>Foundation-model adaptation<br><sub>Semantic segmentation</sub> | [91] | [Unified Language-Driven Zero-Shot Domain Adaptation](https://doi.org/10.1109/CVPR52733.2024.02209) | [Code / project](https://github.com/Yangsenqiao/ULDA) |
 | **VPTTA** | 2024 | Continual TTA<br><sub>Semantic segmentation</sub> | [69] | [Each Test Image Deserves a Specific Prompt: Continual Test-Time Adaptation for 2D Medical Image Segmentation](https://arxiv.org/abs/2311.18363) | [Code / project](https://github.com/Chen-Ziyang/VPTTA) |
 | **Black-Box TPT**<br><sub>Also listed as: B2TPT</sub> | 2025 | Foundation-model adaptation<br><sub>Classification</sub> | [146] | [Black-Box Test-Time Prompt Tuning for Vision-Language Models](https://ojs.aaai.org/index.php/AAAI/article/view/32652) | - |
-| **Noisy VLM TTA**<br><sub>Also listed as: AdaND<br>ZS-NTTA</sub> | 2025 | TTA<br><sub>Classification</sub> | [70] | [Noisy Test-Time Adaptation in Vision-Language Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/94796017d01c5a171bdac520c199d9ed-Abstract-Conference.html) | [Code / project](https://github.com/tmlr-group/ZS-NTTA) |
+| **AdaND**<br><sub>Adaptive noise detector</sub> | 2025 | TTA<br><sub>Classification</sub> | [70] | [Noisy Test-Time Adaptation in Vision-Language Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/94796017d01c5a171bdac520c199d9ed-Abstract-Conference.html) | [Code / project](https://github.com/tmlr-group/ZS-NTTA) |
 | **R-TPT** | 2025 | TTA<br><sub>Classification</sub> | [145] | [R-TPT: Improving Adversarial Robustness of Vision-Language Models through Test-Time Prompt Tuning](https://doi.org/10.1109/CVPR52734.2025.02788) | [Code / project](https://github.com/TomSheng21/R-TPT) |
 | **CISC** | 2026 | Foundation-model adaptation<br><sub>Semantic segmentation</sub> | [142] | [Cascaded Interaction and Selective Calibration for Unsupervised Domain Adaptive Semantic Segmentation in Urban Scenes](https://www.sciencedirect.com/science/article/pii/S0957417426008006) | [Code / project](https://github.com/seabearlmx/CISC) |
 | **VFM4UDASS** | 2026 | Foundation-model adaptation<br><sub>Semantic segmentation</sub> | [141] | [Rethinking Domain Adaptive Semantic Segmentation with Vision Foundation Models](https://doi.org/10.1109/TMM.2026.3687760) | [Code / project](https://github.com/seabearlmx/VFM4UDASS) |
@@ -127,8 +127,8 @@ Paradigm and regime labels provide a method-level reading guide rather than a pe
 | **Open Set Domain Adaptation by Backpropagation** | 2018 | Open-set DA<br><sub>Classification</sub> | [46] | [Open Set Domain Adaptation by Backpropagation](https://openaccess.thecvf.com/content_ECCV_2018/html/Kuniaki_Saito_Adversarial_Open_Set_ECCV_2018_paper.html) | [Code / project](https://github.com/ksaito-ut/OPDA_BP) |
 | **PADA** | 2018 | Partial DA<br><sub>Classification</sub> | [45] | [Partial Adversarial Domain Adaptation](https://openaccess.thecvf.com/content_ECCV_2018/html/Zhangjie_Cao_Partial_Adversarial_Domain_ECCV_2018_paper.html) | [Code / project](https://github.com/thuml/PADA) |
 | **MME** | 2019 | Semi-supervised DA<br><sub>Classification</sub> | [74] | [Semi-Supervised Domain Adaptation via Minimax Entropy](https://openaccess.thecvf.com/content_ICCV_2019/html/Saito_Semi-Supervised_Domain_Adaptation_via_Minimax_Entropy_ICCV_2019_paper.html) | [Code / project](https://github.com/VisionLearningGroup/SSDA_MME) |
-| **3C-GAN**<br><sub>Also listed as: Model Adaptation</sub> | 2020 | Source-free generation<br>SFDA<br><sub>Classification</sub> | No current bibliography mapping | [Model Adaptation: Unsupervised Domain Adaptation Without Source Data](https://openaccess.thecvf.com/content_CVPR_2020/html/Li_Model_Adaptation_Unsupervised_Domain_Adaptation_Without_Source_Data_CVPR_2020_paper.html) | - |
+| **3C-GAN**<br><sub>Also listed as: Model Adaptation</sub> | 2020 | Source-free generation<br>SFDA<br><sub>Classification</sub> | No corresponding manuscript reference | [Model Adaptation: Unsupervised Domain Adaptation Without Source Data](https://openaccess.thecvf.com/content_CVPR_2020/html/Li_Model_Adaptation_Unsupervised_Domain_Adaptation_Without_Source_Data_CVPR_2020_paper.html) | - |
 | **Learning to Detect Open Classes for Universal DA**<br><sub>Also listed as: UAN</sub> | 2020 | Universal DA<br><sub>Classification</sub> | [48] | [Learning to Detect Open Classes for Universal Domain Adaptation](https://doi.org/10.1007/978-3-030-58555-6_34) | - |
-| **Geometric Anchor Correspondence Mining** | 2022 | Universal DA<br><sub>Classification</sub> | [47] | [Geometric Anchor Correspondence Mining with Uncertainty Modeling for Universal Domain Adaptation](https://openaccess.thecvf.com/content/CVPR2022/html/Chen_Geometric_Anchor_Correspondence_Mining_With_Uncertainty_Modeling_for_Universal_Domain_CVPR_2022_paper.html) | - |
-| **Pseudo Target Domain**<br><sub>Also listed as: PTD</sub> | 2022 | Multi-source DA<br><sub>Classification</sub> | [98] | [Multi-Source Unsupervised Domain Adaptation via Pseudo Target Domain](https://doi.org/10.1109/TIP.2022.3152052) | - |
+| **GATE**<br><sub>Geometric anchor-guided adversarial and contrastive learning with uncertainty modeling</sub> | 2022 | Universal DA<br><sub>Classification</sub> | [47] | [Geometric Anchor Correspondence Mining with Uncertainty Modeling for Universal Domain Adaptation](https://openaccess.thecvf.com/content/CVPR2022/html/Chen_Geometric_Anchor_Correspondence_Mining_With_Uncertainty_Modeling_for_Universal_Domain_CVPR_2022_paper.html) | - |
+| **PTMDA**<br><sub>Pseudo target for multi-source domain adaptation</sub> | 2022 | Multi-source DA<br><sub>Classification</sub> | [98] | [Multi-Source Unsupervised Domain Adaptation via Pseudo Target Domain](https://doi.org/10.1109/TIP.2022.3152052) | - |
 | **CONTRAST** | 2024 | Continual multi-source DA<br><sub>Classification</sub> | [97] | [CONTRAST: Continual Multi-Source Adaptation to Dynamic Distributions](https://doi.org/10.52202/079017-4160) | - |
