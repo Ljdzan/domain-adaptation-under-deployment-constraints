@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate deterministic Markdown views from the authoritative CSV data."""
+"""Generate deterministic reader views from the catalogue CSV data."""
 
 from __future__ import annotations
 
@@ -19,10 +19,67 @@ PARADIGM_GROUPS = (
     ("D", "D. Foundation-model interface adaptation", {"D"}),
     (
         "hybrid",
-        "Hybrid and cross-cutting entries",
+        "Hybrid methods",
         {"A/C", "B/C", "C/D", "cross_cutting"},
     ),
 )
+
+TOKEN_LABELS = {
+    "classical_uda": "Classical UDA",
+    "continual_multi_source_da": "Continual multi-source DA",
+    "continual_tta": "Continual TTA",
+    "data_free_transfer": "Data-free transfer",
+    "federated_da": "Federated DA",
+    "federated_domain_generalization": "Federated domain generalization",
+    "foundation_model_da": "Foundation-model adaptation",
+    "multi_source_da": "Multi-source DA",
+    "open_set_da": "Open-set DA",
+    "open_set_recognition": "Open-set recognition",
+    "partial_da": "Partial DA",
+    "semi_supervised_da": "Semi-supervised DA",
+    "sfda": "SFDA",
+    "simulation_to_real": "Simulation-to-real",
+    "source_free_generation": "Source-free generation",
+    "tta": "TTA",
+    "universal_da": "Universal DA",
+    "universal_sfda": "Universal SFDA",
+    "zero_shot_da": "Zero-shot adaptation",
+    "classification": "Classification",
+    "detection": "Detection",
+    "general": "General interface",
+    "object_detection": "Object detection",
+    "re_identification": "Re-identification",
+    "semantic_segmentation": "Semantic segmentation",
+    "regression": "Regression",
+    "multimodal": "Multimodal",
+    "synthetic_to_real": "Synthetic-to-real",
+    "vision": "Vision",
+    "distribution_shift": "Distribution shift",
+    "domain_generalization": "Domain generalization",
+    "model_selection": "Model selection",
+    "protocol_audit": "Protocol audit",
+    "robustness": "Robustness",
+    "foundation_model_prior": "Foundation-model prior",
+    "generative_foundation": "Generative foundation",
+    "protocol_study": "Protocol or evaluation study",
+    "statistical_foundation": "Statistical foundation",
+    "survey": "Survey",
+    "theory": "Theory",
+    "uncertainty_calibration": "Uncertainty or calibration",
+    "benchmark_suite": "Benchmark suite",
+    "dataset": "Dataset",
+    "corruption_benchmark": "Corruption benchmark",
+}
+
+CODE_STATUS_LABELS = {
+    "official_active": "Author/project code",
+    "official_archived": "Author/project code (archived)",
+    "official_deprecated": "Author/project code (deprecated)",
+    "project_page_only": "Project page",
+    "community_only": "Community implementation",
+    "not_verified": "Not listed",
+    "no_public_code": "No public code identified",
+}
 
 
 def load_csv(path: Path) -> list[dict[str, str]]:
@@ -35,20 +92,32 @@ def load_csv(path: Path) -> list[dict[str, str]]:
 
 def cell(value: str) -> str:
     """Escape a CSV value for a GitHub Markdown table cell."""
-    value = html.escape(value.strip(), quote=False)
-    value = value.replace("|", "&#124;")
-    return value.replace(";", "<br>").replace("\r\n", "<br>").replace("\n", "<br>") or "N/A"
+    value = value.strip().replace("\r\n", "\n").replace("\r", "\n")
+    parts = value.replace(";", "\n").split("\n")
+    rendered = [
+        html.escape(part, quote=False).replace("|", "&#124;") for part in parts
+    ]
+    return "<br>".join(rendered) or "N/A"
 
 
 def link(label: str, url: str) -> str:
     return f"[{label}]({url})" if url else "N/A"
 
 
+def token_labels(value: str) -> str:
+    tokens = [token.strip() for token in value.split(";") if token.strip()]
+    if not tokens:
+        return "N/A"
+    return "<br>".join(
+        cell(TOKEN_LABELS.get(token, token.replace("_", " "))) for token in tokens
+    )
+
+
 def manuscript_citation(ref: str, bib_key: str) -> str:
-    if not ref and not bib_key:
+    if not ref:
         return "Unmapped"
     ref = ref.strip("[] ")
-    return f"[{cell(ref)}] (`{cell(bib_key)}`)"
+    return f"[{cell(ref)}]"
 
 
 def method_sort_key(row: dict[str, str]) -> tuple[int, str, str]:
@@ -56,49 +125,39 @@ def method_sort_key(row: dict[str, str]) -> tuple[int, str, str]:
     return year, row.get("canonical_name", "").casefold(), row.get("method_id", "")
 
 
-def axis_profile(row: dict[str, str]) -> str:
-    values = []
-    for label, field in (
-        ("A1", "axis_1_target_supervision"),
-        ("A2", "axis_2_source_access"),
-        ("A3", "axis_3_label_space"),
-        ("A4", "axis_4_target_protocol"),
-    ):
-        values.append(f"**{label}:** {cell(row.get(field, ''))}")
-    return "<br>".join(values)
-
-
 def method_name(row: dict[str, str]) -> str:
     method_id = cell(row.get("method_id", ""))
-    rendered = (
-        f'<a id="{method_id}"></a>'
-        f"**{cell(row.get('canonical_name', ''))}**<br><sub>`{method_id}`</sub>"
-    )
+    rendered = f'<a id="{method_id}"></a>**{cell(row.get("canonical_name", ""))}**'
     aliases = row.get("aliases", "")
     if aliases:
-        rendered += f"<br><sub>Aliases: {cell(aliases)}</sub>"
+        rendered += f"<br><sub>Also listed as: {cell(aliases)}</sub>"
     return rendered
 
 
+def code_listing(row: dict[str, str]) -> str:
+    status = row.get("code_status", "")
+    label = CODE_STATUS_LABELS.get(status, "Code/project")
+    url = row.get("code_url", "")
+    return link(label, url) if url else cell(label)
+
+
 def build_methods(rows: list[dict[str, str]]) -> str:
-    counts = Counter(row.get("paradigm", "") for row in rows)
-    role_counts = Counter(row.get("entry_type", "") for row in rows)
+    method_rows = [row for row in rows if row.get("entry_type", "") == "method"]
+    counts = Counter(row.get("paradigm", "") for row in method_rows)
     lines = [
         "<!-- Generated by scripts/generate_markdown.py; do not edit by hand. -->",
         "",
-        "# Generated method catalogue",
+        "# Method catalogue",
         "",
-        "Methods, interfaces, and baselines discussed in the manuscript, grouped by "
-        "its four methodological paradigms.",
+        "Named domain adaptation methods discussed in the manuscript, grouped by its "
+        "four non-exclusive methodological paradigms.",
         "",
-        f"**Catalogue size:** {role_counts.get('method', 0)} named adaptation methods + "
-        f"{role_counts.get('cross_mechanism_anchor', 0)} context entries = "
-        f"{len(rows)} unique entries.",
+        f"**Named methods:** {len(method_rows)}.",
         "",
-        "The four-axis fields follow the manuscript: target supervision (A1), source "
-        "configuration/accessibility (A2), label-space relationship (A3), and target "
-        "exposure/update protocol (A4). Semicolon-delimited values indicate that an entry "
-        "covers more than one documented configuration.",
+        "Paradigm and regime labels provide a method-level navigation view rather than a "
+        "performance ranking. The source CSV retains the manuscript's Four-Axis fields and "
+        "additional mechanism annotations; experiment-specific settings should be checked "
+        "in the cited paper.",
         "",
         "## Index",
         "",
@@ -111,7 +170,7 @@ def build_methods(rows: list[dict[str, str]]) -> str:
 
     for anchor, title, paradigms in PARADIGM_GROUPS:
         group_rows = sorted(
-            (row for row in rows if row.get("paradigm", "") in paradigms),
+            (row for row in method_rows if row.get("paradigm", "") in paradigms),
             key=method_sort_key,
         )
         lines.extend(
@@ -120,45 +179,28 @@ def build_methods(rows: list[dict[str, str]]) -> str:
                 f"<a id=\"{anchor}\"></a>",
                 f"## {title}",
                 "",
-                "| Method | Year / role | Regime / task | Four-axis profile | Manuscript home | Manuscript ref. | Primary paper | Code / verification |",
-                "|---|---|---|---|---|---|---|---|",
+                "| Method | Year | Regime / task | Manuscript ref. | Primary paper | Code / project |",
+                "|---|---:|---|---|---|---|",
             ]
         )
         for row in group_rows:
-            role_label = (
-                "DA method"
-                if row.get("entry_type", "") == "method"
-                else "Context entry (not counted as a DA method)"
-            )
-            role = f"{cell(row.get('year', ''))}<br>{role_label}"
             setting = (
-                f"**Regime:** {cell(row.get('regime', ''))}<br>"
-                f"**Task:** {cell(row.get('task', ''))}"
-            )
-            manuscript_home = (
-                f"{cell(row.get('manuscript_section', ''))}<br>"
-                f"<sub>{cell(row.get('figure_or_table', ''))}</sub>"
+                f"{token_labels(row.get('regime', ''))}<br>"
+                f"<sub>{token_labels(row.get('task', ''))}</sub>"
             )
             paper = link(cell(row.get("paper_title", "")), row.get("paper_url", ""))
-            code = (
-                f"{link('Code/project', row.get('code_url', ''))}<br>"
-                f"`{cell(row.get('code_status', ''))}`<br>"
-                f"<sub>Checked {cell(row.get('last_verified', ''))}</sub>"
-            )
             lines.append(
                 "| "
                 + " | ".join(
                     (
                         method_name(row),
-                        role,
+                        cell(row.get("year", "")),
                         setting,
-                        axis_profile(row),
-                        manuscript_home,
                         manuscript_citation(
                             row.get("manuscript_ref", ""), row.get("bib_key", "")
                         ),
                         paper,
-                        code,
+                        code_listing(row),
                     )
                 )
                 + " |"
@@ -175,26 +217,20 @@ def display_ref(value: str) -> str:
     return value if value.startswith("[") else f"[{cell(value)}]"
 
 
-def code_verification(row: dict[str, str]) -> str:
-    return (
-        f"{link('Code/project', row.get('code_url', ''))}<br>"
-        f"`{cell(row.get('code_status', ''))}`<br>"
-        f"<sub>Checked {cell(row.get('last_verified', ''))}</sub>"
-    )
-
-
-def build_supporting_resources(rows: list[dict[str, str]]) -> str:
+def build_supporting_resources(
+    rows: list[dict[str, str]], context_rows: list[dict[str, str]]
+) -> str:
     lines = [
         "<!-- Generated by scripts/generate_markdown.py; do not edit by hand. -->",
         "",
-        "# Generated supporting-resource catalogue",
+        "# Supporting works and contextual entries",
         "",
         "Foundations, theory, surveys, and evaluation studies cited by the manuscript. "
         "These works are kept outside the named DA-method count.",
         "",
-        f"**Resources:** {len(rows)}.",
+        f"**Cited supporting works:** {len(rows)}.",
         "",
-        "| Resource | Type / manuscript role | Year | Manuscript ref. | Primary paper | Code / verification |",
+        "| Resource | Type / manuscript role | Year | Manuscript ref. | Primary paper | Code / project |",
         "|---|---|---:|---|---|---|",
     ]
     for row in sorted(
@@ -208,10 +244,10 @@ def build_supporting_resources(rows: list[dict[str, str]]) -> str:
         resource_id = cell(row.get("resource_id", ""))
         name = (
             f'<a id="{resource_id}"></a>'
-            f"**{cell(row.get('canonical_name', ''))}**<br><sub>`{resource_id}`</sub>"
+            f"**{cell(row.get('canonical_name', ''))}**"
         )
         role = (
-            f"`{cell(row.get('resource_type', ''))}`<br>"
+            f"{token_labels(row.get('resource_type', ''))}<br>"
             f"{cell(row.get('role', ''))}"
         )
         paper = link(cell(row.get("paper_title", "")), row.get("paper_url", ""))
@@ -226,7 +262,43 @@ def build_supporting_resources(rows: list[dict[str, str]]) -> str:
                         row.get("manuscript_ref", ""), row.get("bib_key", "")
                     ),
                     paper,
-                    code_verification(row),
+                    code_listing(row),
+                )
+            )
+            + " |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Contextual entries",
+            "",
+            "These entries are cited as foundations, reusable interfaces, or figure and "
+            "deployment baselines. They support the manuscript's analysis but are not "
+            "counted among the named DA methods.",
+            "",
+            f"**Contextual entries:** {len(context_rows)}.",
+            "",
+            "| Entry | Year | Manuscript placement | Manuscript ref. | Primary paper | Code / project |",
+            "|---|---:|---|---|---|---|",
+        ]
+    )
+    for row in sorted(context_rows, key=method_sort_key):
+        placement = cell(row.get("manuscript_section", ""))
+        if row.get("figure_or_table", ""):
+            placement += f"<br><sub>{cell(row.get('figure_or_table', ''))}</sub>"
+        paper = link(cell(row.get("paper_title", "")), row.get("paper_url", ""))
+        lines.append(
+            "| "
+            + " | ".join(
+                (
+                    method_name(row),
+                    cell(row.get("year", "")),
+                    placement,
+                    manuscript_citation(
+                        row.get("manuscript_ref", ""), row.get("bib_key", "")
+                    ),
+                    paper,
+                    code_listing(row),
                 )
             )
             + " |"
@@ -239,7 +311,7 @@ def build_benchmarks(rows: list[dict[str, str]]) -> str:
     lines = [
         "<!-- Generated by scripts/generate_markdown.py; do not edit by hand. -->",
         "",
-        "# Generated benchmark and dataset catalogue",
+        "# Benchmarks and datasets",
         "",
         "Benchmarks and datasets cited by the manuscript.",
         "",
@@ -259,7 +331,6 @@ def build_benchmarks(rows: list[dict[str, str]]) -> str:
         name = (
             f'<a id="{benchmark_id}"></a>'
             f"**{cell(row.get('canonical_name', ''))}** ({cell(row.get('year', ''))})"
-            f"<br><sub>`{benchmark_id}`</sub>"
         )
         links = link(cell(row.get("paper_title", "")), row.get("paper_url", ""))
         if row.get("homepage_url", ""):
@@ -269,9 +340,9 @@ def build_benchmarks(rows: list[dict[str, str]]) -> str:
             + " | ".join(
                 (
                     name,
-                    f"`{cell(row.get('benchmark_type', ''))}`",
-                    f"{cell(row.get('task', ''))}<br>{cell(row.get('modality', ''))}",
-                    cell(row.get("regime_coverage", "")),
+                    token_labels(row.get("benchmark_type", "")),
+                    f"{token_labels(row.get('task', ''))}<br>{token_labels(row.get('modality', ''))}",
+                    token_labels(row.get("regime_coverage", "")),
                     manuscript_citation(
                         row.get("manuscript_ref", ""), row.get("bib_key", "")
                     ),
@@ -284,19 +355,21 @@ def build_benchmarks(rows: list[dict[str, str]]) -> str:
     return "\n".join(lines)
 
 
-def record_link(token: str) -> str:
+def record_link(
+    token: str, context_ids: set[str], record_names: dict[str, str]
+) -> str:
+    label = cell(record_names.get(token, token.split(":", 1)[-1]))
     if token.startswith("method:"):
         identifier = token.split(":", 1)[1]
-        return f"[method `{cell(identifier)}`](METHODS.md#{cell(identifier)})"
+        if identifier in context_ids:
+            return f"[{label}](SUPPORTING_RESOURCES.md#{cell(identifier)}) (context)"
+        return f"[{label}](METHODS.md#{cell(identifier)})"
     if token.startswith("resource:"):
         identifier = token.split(":", 1)[1]
-        return (
-            f"[resource `{cell(identifier)}`]"
-            f"(SUPPORTING_RESOURCES.md#{cell(identifier)})"
-        )
+        return f"[{label}](SUPPORTING_RESOURCES.md#{cell(identifier)}) (supporting work)"
     if token.startswith("benchmark:"):
         identifier = token.split(":", 1)[1]
-        return f"[benchmark `{cell(identifier)}`](BENCHMARKS.md#{cell(identifier)})"
+        return f"[{label}](BENCHMARKS.md#{cell(identifier)}) (benchmark/dataset)"
     return f"`{cell(token)}`"
 
 
@@ -316,6 +389,25 @@ def build_reference_crosswalk(
         if row.get("manuscript_ref", "").isdigit()
         else 9999,
     )
+    context_ids = {
+        row.get("method_id", "")
+        for row in methods
+        if row.get("entry_type", "") == "cross_mechanism_anchor"
+    }
+    record_names = {
+        **{
+            f"method:{row.get('method_id', '')}": row.get("canonical_name", "")
+            for row in methods
+        },
+        **{
+            f"resource:{row.get('resource_id', '')}": row.get("canonical_name", "")
+            for row in supporting_resources
+        },
+        **{
+            f"benchmark:{row.get('benchmark_id', '')}": row.get("canonical_name", "")
+            for row in benchmarks
+        },
+    }
     lines = [
         "<!-- Generated by scripts/generate_markdown.py; do not edit by hand. -->",
         "",
@@ -324,7 +416,7 @@ def build_reference_crosswalk(
         "Current manuscript reference numbers joined to the corresponding catalogue "
         "records.",
         "",
-        f"**Coverage:** {len(ordered)}/{len(ordered)} compiled manuscript references.",
+        f"**Current manuscript snapshot:** {len(ordered)} references.",
         "",
         "| Ref. | BibTeX key | Year | Primary work | Catalogue record(s) |",
         "|---:|---|---:|---|---|",
@@ -335,7 +427,10 @@ def build_reference_crosswalk(
             for token in row.get("catalogue_records", "").split(";")
             if token.strip()
         ]
-        records = "<br>".join(record_link(token) for token in tokens) or "N/A"
+        records = (
+            "<br>".join(record_link(token, context_ids, record_names) for token in tokens)
+            or "N/A"
+        )
         title = link(
             cell(row.get("paper_title", "")),
             paper_urls.get(row.get("bib_key", ""), ""),
@@ -357,7 +452,7 @@ def build_reference_crosswalk(
         [
             "",
             "The Figure 5-only 3C-GAN entry has no bibliography key and remains explicit "
-            "in the method/Figure mapping pages rather than being assigned a "
+            "in the method catalogue and source mapping data rather than being assigned a "
             "fabricated numeric reference here.",
             "",
         ]
@@ -372,10 +467,11 @@ def build_summary(
     snapshot: list[dict[str, str]],
 ) -> str:
     role_counts = Counter(row.get("entry_type", "") for row in methods)
-    paradigm_counts = Counter(row.get("paradigm", "") for row in methods)
+    method_rows = [row for row in methods if row.get("entry_type", "") == "method"]
+    paradigm_counts = Counter(row.get("paradigm", "") for row in method_rows)
     regime_counts = Counter(
         token
-        for row in methods
+        for row in method_rows
         for token in row.get("regime", "").split(";")
         if token
     )
@@ -392,15 +488,15 @@ def build_summary(
         f"| Context entries (not counted as DA methods) | {role_counts.get('cross_mechanism_anchor', 0)} |",
         f"| Supporting resources | {len(supporting_resources)} |",
         f"| Benchmarks and datasets | {len(benchmarks)} |",
-        f"| Compiled manuscript references covered | {len(snapshot)} |",
+        f"| References in the current manuscript snapshot | {len(snapshot)} |",
         "",
-        "## Catalogue paradigm placement",
+        "## Named methods by paradigm",
         "",
-        "| Paradigm token | Entries |",
+        "| Paradigm | Entries |",
         "|---|---:|",
     ]
     lines.extend(
-        f"| `{cell(name)}` | {count} |"
+        f"| {cell(name)} | {count} |"
         for name, count in sorted(paradigm_counts.items())
     )
     lines.extend(
@@ -408,86 +504,16 @@ def build_summary(
             "",
             "## Regime coverage",
             "",
-            "Multi-regime records contribute once to each applicable token.",
+            "Multi-regime records contribute once to each applicable regime.",
             "",
-            "| Regime token | Entries |",
+            "| Regime | Entries |",
             "|---|---:|",
         ]
     )
     lines.extend(
-        f"| `{cell(name)}` | {count} |" for name, count in sorted(regime_counts.items())
+        f"| {cell(TOKEN_LABELS.get(name, name.replace('_', ' ')))} | {count} |"
+        for name, count in sorted(regime_counts.items())
     )
-    lines.append("")
-    return "\n".join(lines)
-
-
-def build_figure5(
-    figure_rows: list[dict[str, str]],
-    methods: list[dict[str, str]],
-    supporting_resources: list[dict[str, str]],
-) -> str:
-    by_id = {row.get("method_id", ""): row for row in methods}
-    resources_by_id = {
-        row.get("resource_id", ""): row for row in supporting_resources
-    }
-    ordered = sorted(
-        figure_rows,
-        key=lambda row: int(row["figure_order"])
-        if row.get("figure_order", "").isdigit()
-        else 9999,
-    )
-    lines = [
-        "<!-- Generated by scripts/generate_markdown.py; do not edit by hand. -->",
-        "",
-        "# Generated Figure 5 mapping",
-        "",
-        "Labels printed in Figure 5 and their corresponding entries in the current "
-        "manuscript.",
-        "",
-        "| Order | Figure label | Canonical identification | Figure marker encoding | Catalogue paradigm / zone | Displayed ref. | Current manuscript mapping | Primary paper | Code / verification | Mapping status | Note |",
-        "|---:|---|---|---|---|---:|---|---|---|---|---|",
-    ]
-    for mapping in ordered:
-        method = by_id.get(mapping.get("method_id", ""), {})
-        resource = resources_by_id.get(mapping.get("supporting_resource_id", ""), {})
-        record = method or resource
-        canonical = mapping.get("canonical_name") or record.get("canonical_name", "")
-        stable_id = mapping.get("method_id") or mapping.get("supporting_resource_id", "")
-        canonical_cell = f"**{cell(canonical)}**<br><sub>`{cell(stable_id)}`</sub>"
-        marker = (
-            f"**Shape:** {cell(mapping.get('figure_marker_paradigm', ''))}<br>"
-            f"**Axis 3 colour:** {cell(mapping.get('figure_marker_label_space', ''))}"
-            f"<br><sub>{cell(mapping.get('figure_marker_components', ''))}</sub>"
-        )
-        context = (
-            f"{cell(mapping.get('catalogue_paradigm', ''))}<br>"
-            f"<sub>{cell(mapping.get('zone', ''))}</sub>"
-        )
-        lines.append(
-            "| "
-            + " | ".join(
-                (
-                    cell(mapping.get("figure_order", "")),
-                    f"**{cell(mapping.get('figure5_label', ''))}**",
-                    canonical_cell,
-                    marker,
-                    context,
-                    display_ref(mapping.get("displayed_ref", "")),
-                    manuscript_citation(
-                        mapping.get("current_ref", ""), mapping.get("bib_key", "")
-                    ),
-                    link(
-                        cell(record.get("paper_title", "")),
-                        record.get("paper_url", ""),
-                    ),
-                    code_verification(record),
-                    f"`{cell(mapping.get('mapping_status', ''))}`",
-                    cell(mapping.get("notes", "")),
-                )
-            )
-            + " |"
-        )
-
     lines.append("")
     return "\n".join(lines)
 
@@ -499,7 +525,7 @@ def compare(path: Path, expected: str) -> bool:
     actual = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     if actual != expected:
         print(
-            f"STALE: {path} differs from authoritative CSV data; run "
+            f"STALE: {path} differs from the catalogue CSV data; run "
             "`python scripts/generate_markdown.py`.",
             file=sys.stderr,
         )
@@ -511,11 +537,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--methods", type=Path, default=REPO_ROOT / "data" / "methods.csv"
-    )
-    parser.add_argument(
-        "--figure5",
-        type=Path,
-        default=REPO_ROOT / "data" / "figure5_mapping.csv",
     )
     parser.add_argument(
         "--supporting-resources",
@@ -534,11 +555,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--methods-output",
         type=Path,
         default=REPO_ROOT / "generated" / "METHODS.md",
-    )
-    parser.add_argument(
-        "--figure5-output",
-        type=Path,
-        default=REPO_ROOT / "generated" / "FIGURE5.md",
     )
     parser.add_argument(
         "--supporting-output",
@@ -567,7 +583,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--print-target",
         choices=(
             "methods",
-            "figure5",
             "supporting",
             "benchmarks",
             "crosswalk",
@@ -582,23 +597,23 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     for path in (
         args.methods,
-        args.figure5,
         args.supporting_resources,
         args.benchmarks,
         args.reference_snapshot,
     ):
         if not path.is_file():
-            print(f"ERROR: missing authoritative data file: {path}", file=sys.stderr)
+            print(f"ERROR: missing catalogue data file: {path}", file=sys.stderr)
             return 1
 
     methods = load_csv(args.methods)
-    figure_rows = load_csv(args.figure5)
     supporting_resources = load_csv(args.supporting_resources)
     benchmarks = load_csv(args.benchmarks)
     reference_snapshot = load_csv(args.reference_snapshot)
     methods_doc = build_methods(methods)
-    figure_doc = build_figure5(figure_rows, methods, supporting_resources)
-    supporting_doc = build_supporting_resources(supporting_resources)
+    context_rows = [
+        row for row in methods if row.get("entry_type", "") == "cross_mechanism_anchor"
+    ]
+    supporting_doc = build_supporting_resources(supporting_resources, context_rows)
     benchmarks_doc = build_benchmarks(benchmarks)
     crosswalk_doc = build_reference_crosswalk(
         reference_snapshot, methods, supporting_resources, benchmarks
@@ -609,7 +624,6 @@ def main(argv: list[str] | None = None) -> int:
 
     documents = {
         "methods": methods_doc,
-        "figure5": figure_doc,
         "supporting": supporting_doc,
         "benchmarks": benchmarks_doc,
         "crosswalk": crosswalk_doc,
@@ -617,7 +631,6 @@ def main(argv: list[str] | None = None) -> int:
     }
     outputs = {
         "methods": args.methods_output,
-        "figure5": args.figure5_output,
         "supporting": args.supporting_output,
         "benchmarks": args.benchmarks_output,
         "crosswalk": args.crosswalk_output,
@@ -632,7 +645,7 @@ def main(argv: list[str] | None = None) -> int:
         for name, output in outputs.items():
             ok = compare(output, documents[name]) and ok
         if ok:
-            print("Generated Markdown is synchronized with authoritative CSV data.")
+            print("Generated Markdown is synchronized with the catalogue CSV data.")
         return 0 if ok else 1
 
     for name, output in outputs.items():

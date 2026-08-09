@@ -10,42 +10,37 @@ This page reports catalogue composition, not method performance.
 | Context entries (not counted as DA methods) | 10 |
 | Supporting resources | 46 |
 | Benchmarks and datasets | 11 |
-| Compiled manuscript references covered | 157 |
+| References in the current manuscript snapshot | 157 |
 
-## Catalogue paradigm placement
+## Named methods by paradigm
 
-| Paradigm token | Entries |
+| Paradigm | Entries |
 |---|---:|
-| `A` | 28 |
-| `A/C` | 7 |
-| `B` | 13 |
-| `B/C` | 1 |
-| `C` | 28 |
-| `D` | 21 |
-| `cross_cutting` | 4 |
+| A | 28 |
+| A/C | 7 |
+| B | 11 |
+| B/C | 1 |
+| C | 28 |
+| D | 17 |
 
 ## Regime coverage
 
-Multi-regime records contribute once to each applicable token.
+Multi-regime records contribute once to each applicable regime.
 
-| Regime token | Entries |
+| Regime | Entries |
 |---|---:|
-| `classical_uda` | 32 |
-| `continual_multi_source_da` | 1 |
-| `continual_tta` | 5 |
-| `data_free_transfer` | 1 |
-| `federated_da` | 1 |
-| `federated_domain_generalization` | 2 |
-| `foundation_model_da` | 13 |
-| `multi_source_da` | 4 |
-| `open_set_da` | 2 |
-| `open_set_recognition` | 1 |
-| `partial_da` | 1 |
-| `semi_supervised_da` | 1 |
-| `sfda` | 7 |
-| `simulation_to_real` | 2 |
-| `source_free_generation` | 1 |
-| `tta` | 26 |
-| `universal_da` | 2 |
-| `universal_sfda` | 2 |
-| `zero_shot_da` | 2 |
+| Classical UDA | 32 |
+| Continual multi-source DA | 1 |
+| Continual TTA | 5 |
+| Foundation-model adaptation | 9 |
+| Multi-source DA | 4 |
+| Open-set DA | 2 |
+| Partial DA | 1 |
+| Semi-supervised DA | 1 |
+| SFDA | 7 |
+| Simulation-to-real | 1 |
+| Source-free generation | 1 |
+| TTA | 26 |
+| Universal DA | 2 |
+| Universal SFDA | 2 |
+| Zero-shot adaptation | 2 |

@@ -1,59 +1,59 @@
 # Domain Adaptation Under Deployment Constraints
 
-[![Validate catalogue](https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/actions/workflows/validate.yml/badge.svg)](https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/actions/workflows/validate.yml)
-
-Public method catalogue for the survey manuscript:
+Public companion catalogue for the survey manuscript:
 
 > **Domain Adaptation Under Deployment Constraints: A Unified Four-Axis Space,
 > Evolutionary Paradigms, and System-Level Crises**
 
-This repository lists the domain adaptation methods and related works discussed
-in the manuscript. Each entry provides its paper, current manuscript reference,
-method family, deployment setting, and a code link when available.
+This repository organizes the domain adaptation methods and related works
+discussed in the manuscript. It is intended as a navigational resource: entries
+link primary papers and deployment regimes, with current manuscript references
+and code or project pages where available. It is not a performance leaderboard
+or a claim that the listed implementations have been reproduced.
 
-## Catalogue
+## Browse the catalogue
 
-| Content | Human-readable page | Source data |
+| Content | Reader view | Source data |
 |---|---|---|
-| 92 named DA methods and 10 non-method contextual entries | [Method catalogue](generated/METHODS.md) | [`methods.csv`](data/methods.csv) |
-| Foundations, theory, surveys, and evaluation studies cited by the manuscript | [Supporting resources](generated/SUPPORTING_RESOURCES.md) | [`supporting_resources.csv`](data/supporting_resources.csv) |
-| Benchmarks and datasets cited by the manuscript | [Benchmarks and datasets](generated/BENCHMARKS.md) | [`benchmarks.csv`](data/benchmarks.csv) |
-| All 157 manuscript references | [Reference crosswalk](generated/REFERENCE_CROSSWALK.md) | [`manuscript_reference_snapshot.csv`](data/manuscript_reference_snapshot.csv) |
+| 92 named DA methods | [Method catalogue](generated/METHODS.md) | [`methods.csv`](data/methods.csv) |
+| 10 contextual entries and 46 cited supporting works | [Supporting works](generated/SUPPORTING_RESOURCES.md) | [`methods.csv`](data/methods.csv), [`supporting_resources.csv`](data/supporting_resources.csv) |
+| 11 benchmarks and datasets | [Benchmarks and datasets](generated/BENCHMARKS.md) | [`benchmarks.csv`](data/benchmarks.csv) |
+| Current manuscript reference crosswalk (157 references) | [Reference crosswalk](generated/REFERENCE_CROSSWALK.md) | [`manuscript_reference_snapshot.csv`](data/manuscript_reference_snapshot.csv) |
+| Catalogue composition | [Summary](generated/SUMMARY.md) | - |
 
-The 10 contextual entries are foundations, reusable tuning interfaces, or
-figure baselines used in the manuscript; they are kept separate from the count
-of 92 named DA methods.
+The named-method count excludes foundations, reusable tuning interfaces, and
+figure or deployment-context baselines. Those contextual entries are displayed
+separately with the supporting works.
 
-## Manuscript structure
+## Manuscript framework
 
-| Manuscript section | Repository page |
+The catalogue follows the manuscript's four coordinates for describing a
+deployment setting:
+
+| Axis | Question represented in the manuscript |
 |---|---|
-| Section 2 — Four-Axis Problem Space | [Four-Axis Problem Space](docs/four_axis_space.md) |
-| Section 3 — Theoretical Foundations | [Theoretical lenses](docs/theoretical_lenses.md) |
-| Section 4 — Evolutionary Methodological Paradigms | [Methodological taxonomy](docs/methodological_taxonomy.md) |
-| Section 5 — System-Level Crises | [Compound deployment crises](docs/compound_deployment_crises.md) |
-| Section 6 — Evidence and Reporting | [Evidence and reporting](docs/evidence_and_reporting_playbook.md) |
+| **1. Target supervision** | Whether target labels or weaker target-side annotation are available |
+| **2. Source configuration and accessibility** | Whether one or multiple sources are available as data, a released source model, or a pretrained prior |
+| **3. Label-space relationship** | Whether source and target label sets are closed, partial, open, or related in an unknown/universal way |
+| **4. Target exposure and update protocol** | Whether target use is no-update inference, offline batch, limited-round, or online/streaming |
 
-## Four-Axis Problem Space
+Within those coordinates, the manuscript uses a constrained objective view that
+distinguishes the label anchor, bridge proxy, stabilizer, and
+feasible update set. Methods are then organized into four non-exclusive
+mechanism families:
 
-| Axis | Catalogue field | Setting described |
-|---|---|---|
-| **Axis 1 — Target supervision** | `axis_1_target_supervision` | Availability of target labels or other target-side supervision |
-| **Axis 2 — Source accessibility** | `axis_2_source_access` | Available source data, source models, multiple/federated sources, generated data, or pretrained priors |
-| **Axis 3 — Label-space relationship** | `axis_3_label_space` | Closed-set, partial-set, open-set, universal, or category-shift setting |
-| **Axis 4 — Target protocol** | `axis_4_target_protocol` | Offline, test-batch, per-sample, online/continual, federated-round, or no-update protocol |
-
-## Four Methodological Paradigms
-
-| Paradigm | Adaptation locus | Representative methods from the manuscript |
+| Paradigm | Main adaptation locus | Representative methods in the manuscript |
 |---|---|---|
 | **A. Statistical and adversarial feature alignment** | Latent feature space | DAN, Deep CORAL, DANN, CDAN, MCD, MADA, ADVENT |
 | **B. Pixel-level and generative transformation** | Input or appearance space | CycleGAN, CyCADA, FDA, DDA, GDA |
 | **C. Self-referential adaptation** | Target-side learning loop | SHOT, Tent, CoTTA, EATA, LAME, MEMO, SoTTA, RoTTA |
-| **D. Foundation-model interface adaptation** | Prompts, adapters, prototypes, caches, and other lightweight interfaces | TPT, TDA, VPTTA, DAPL, AD-CLIP, PODA, DAMP, ULDA |
+| **D. Foundation-model interface adaptation** | Prompts, adapters, prototypes, caches, or related interfaces | TPT, TDA, VPTTA, DAPL, AD-CLIP, PODA, DAMP, ULDA |
 
-Entries that combine more than one mechanism are marked with a combined
-paradigm value in the data, such as `A/C`, `B/C`, or `C/D`.
+Hybrid entries use an explicit combined value when more than one mechanism is
+needed for navigation. The grouping is not a performance ranking, and a
+method-level entry does not replace the protocol details of an individual
+experiment. See the concise [manuscript framework guide](docs/MANUSCRIPT_FRAMEWORK.md)
+for the connection to Sections 2-6.
 
 ## Authors
 

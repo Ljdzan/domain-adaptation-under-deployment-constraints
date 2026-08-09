@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping maintain the survey companion catalogue. Please ground corrections in a primary paper, official project page, or the cited manuscript snapshot.
+        Thank you for helping maintain the survey companion catalogue. Please ground corrections in a primary paper, a paper-linked project page, or the cited manuscript snapshot.
 
   - type: input
     id: method_id
@@ -37,7 +37,7 @@ body:
         - Manuscript reference or bibliography key
         - Figure 5 label or mapping
         - Primary paper URL
-        - Official code/project URL or status
+        - Code/project URL or status
         - Deployment/evaluation metadata
     validations:
       required: true

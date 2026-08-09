@@ -5,6 +5,23 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 for the repository data model and generated views.
 
+## Unreleased
+
+### Changed
+
+- Refocused the public README on the method catalogue and the manuscript's
+  Four-Axis Problem Space and four non-exclusive methodological paradigms.
+- Limited the main reader-facing method table to the 92 named DA methods; the 10
+  contextual entries now appear separately with the supporting works.
+- Replaced raw catalogue tokens in reader tables with concise labels while
+  retaining the full structured annotations in the CSV data.
+- Consolidated the Section 2-6 repository guides into one concise manuscript
+  framework page and removed future-schema and maintenance-oriented discussion
+  from the reader path.
+- Removed duplicate root-level redirect pages and the specialized Figure 5
+  reader table; the structured Figure 5 mapping remains in `data/` and under
+  automated validation.
+
 ## [1.1.0] - 2026-08-09
 
 ### Added
@@ -75,7 +92,7 @@ for the repository data model and generated views.
 - Replaced template-level foundation-model label-space values with
   method-specific closed, open, category-shift, or not-applicable mappings.
 - Replaced five secondary/arXiv project links with primary publisher or
-  proceedings pages where authoritative records were available.
+  proceedings pages where primary records were available.
 
 [1.0.0]: https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/releases/tag/v1.0.0
 [1.1.0]: https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/releases/tag/v1.1.0

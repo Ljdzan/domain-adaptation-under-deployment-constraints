@@ -1,10 +1,12 @@
 ## Proposed catalogue change
 
-Describe the correction or addition and identify the affected `method_id` values.
+Describe the correction or manuscript-aligned addition and identify the affected
+stable record IDs.
 
 ## Primary evidence
 
-Link the primary paper and, when applicable, the author/institution-maintained code or project page. Explain how official ownership was verified.
+Link the primary paper and, when applicable, a code or project page connected to
+the paper or its authors. State the evidence for that connection.
 
 ## Manuscript alignment
 
@@ -15,17 +17,18 @@ Link the primary paper and, when applicable, the author/institution-maintained c
 
 ## Validation checklist
 
-- [ ] I edited authoritative CSV data rather than hand-editing files under `generated/`.
-- [ ] Stable `method_id` values are unchanged unless this PR explicitly documents an identity correction.
+- [ ] I edited the source CSV data rather than hand-editing files under `generated/`.
+- [ ] Stable record IDs are unchanged unless this PR explicitly documents an identity correction.
 - [ ] Semicolon-delimited fields use the controlled vocabulary already present in the schema.
 - [ ] `manuscript_ref` and `bib_key` were updated together.
 - [ ] Paper links point to primary sources.
-- [ ] Code links satisfy the repository's official-code policy and have an accurate `code_status`.
+- [ ] Code links use an accurate `code_status` and are not presented as author/project code without supporting evidence.
 - [ ] `python scripts/validate_data.py` passes.
 - [ ] `python scripts/check_bibliography.py` passes.
-- [ ] `python scripts/check_links.py` passes (syntax-only; no network required).
+- [ ] `python scripts/check_links.py --offline` passes.
 - [ ] `python scripts/generate_markdown.py` was run and generated views were included.
 
 ## Notes for maintainers
 
-State any ambiguity, compound-regime classification, archived repository, or Figure 5 exception that requires manual review.
+State any remaining ambiguity, compound-regime classification, archived project,
+or manuscript mapping exception that requires manual review.

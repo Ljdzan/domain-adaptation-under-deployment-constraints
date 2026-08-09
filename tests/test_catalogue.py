@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import html
 import json
 import subprocess
 import sys
@@ -117,6 +118,33 @@ class CatalogueRegressionTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+
+    def test_reader_views_separate_methods_from_context(self) -> None:
+        methods_page = (ROOT / "generated" / "METHODS.md").read_text(
+            encoding="utf-8"
+        )
+        supporting_page = (ROOT / "generated" / "SUPPORTING_RESOURCES.md").read_text(
+            encoding="utf-8"
+        )
+        crosswalk_page = (ROOT / "generated" / "REFERENCE_CROSSWALK.md").read_text(
+            encoding="utf-8"
+        )
+        for row in self.methods:
+            anchor = f'<a id="{row["method_id"]}"></a>'
+            if row["entry_type"] == "method":
+                self.assertIn(anchor, methods_page)
+                self.assertNotIn(anchor, supporting_page)
+            else:
+                self.assertNotIn(anchor, methods_page)
+                self.assertIn(anchor, supporting_page)
+        for row in self.methods:
+            if row["entry_type"] != "cross_mechanism_anchor":
+                continue
+            name = html.escape(row["canonical_name"], quote=False)
+            self.assertIn(
+                f"[{name}](SUPPORTING_RESOURCES.md#{row['method_id']}) (context)",
+                crosswalk_page,
+            )
 
     def test_query_tool_filters_manuscript_dimensions(self) -> None:
         completed = subprocess.run(

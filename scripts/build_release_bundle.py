@@ -33,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         *(ROOT / "generated").glob("*.md"),
         *(ROOT / "metadata").glob("*.json"),
         ROOT / "README.md",
+        ROOT / "docs" / "MANUSCRIPT_FRAMEWORK.md",
         ROOT / "CITATION.cff",
         ROOT / "CHANGELOG.md",
         ROOT / "LICENSE",

@@ -36,7 +36,7 @@ published in this repository.
 
 ## `data/methods.csv`
 
-The authoritative catalog of named methods and manuscript context entries. Its exact column order is also recorded under `x-csv.header` in `methods.schema.json`.
+The maintained source catalogue of named methods and manuscript context entries. Its column order is also recorded under `x-csv.header` in `methods.schema.json`.
 
 | Column | Type | Required | Meaning |
 |---|---|---:|---|
