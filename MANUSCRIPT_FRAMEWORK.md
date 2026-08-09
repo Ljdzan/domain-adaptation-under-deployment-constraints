@@ -112,6 +112,5 @@ The audit targets coverage gaps, selection-channel mismatch, and metric
 mismatch. Target-label-based selection in strict SFDA or TTA is an oracle upper
 bound rather than deployable evidence.
 
-The repository records method-level catalogue annotations and links to primary
-papers. It does not provide a cross-paper leaderboard or independently reproduce
-the numerical results of the cited studies.
+The companion pages link the methods, supporting works, benchmarks, and
+references discussed in the manuscript.
