@@ -4,7 +4,7 @@ Benchmarks and datasets cited by the manuscript.
 
 **Benchmarks and datasets:** 11.
 
-| Resource | Type | Task / modality | Regime coverage | Paper / homepage |
+| Resource | Type | Task / modality | Relevant setting | Paper / homepage |
 |---|---|---|---|---|
 | **Cityscapes** (2016) | Dataset | Semantic segmentation<br>Vision | Classical UDA | [The Cityscapes Dataset for Semantic Urban Scene Understanding](https://openaccess.thecvf.com/content_cvpr_2016/html/Cordts_The_Cityscapes_Dataset_CVPR_2016_paper.html)<br>[Project/data homepage](https://www.cityscapes-dataset.com/) |
 | **GTA5** (2016) | Dataset | Semantic segmentation<br>Synthetic-to-real | Classical UDA | [Playing for Data: Ground Truth from Computer Games](https://doi.org/10.1007/978-3-319-46475-6_7)<br>[Project/data homepage](https://download.visinf.tu-darmstadt.de/data/from_games/) |
@@ -14,6 +14,6 @@ Benchmarks and datasets cited by the manuscript.
 | **CIFAR-10-C / CIFAR-100-C / ImageNet-C** (2019) | Corruption benchmark | Classification<br>Vision | TTA<br>Continual TTA<br>Robustness | [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://openreview.net/forum?id=HJz6tiCqYm) |
 | **DomainNet** (2019) | Dataset | Classification<br>Vision | Multi-source DA<br>SFDA<br>Foundation-model adaptation | [Moment Matching for Multi-Source Domain Adaptation](https://openaccess.thecvf.com/content_ICCV_2019/html/Peng_Moment_Matching_for_Multi-Source_Domain_Adaptation_ICCV_2019_paper.html) |
 | **DomainBed** (2020) | Benchmark suite | Classification<br>Vision | Domain generalization | [In Search of Lost Domain Generalization](https://openreview.net/forum?id=lQdXeXDoWtI) |
-| **WILDS** (2021) | Benchmark suite | Classification<br>Regression<br>Detection<br>Multiple modalities | Distribution shift<br>Domain generalization | [WILDS: A Benchmark of in-the-Wild Distribution Shifts](https://proceedings.mlr.press/v139/koh21a.html) |
+| **WILDS** (2021) | Benchmark suite | Classification<br>Regression<br>Detection<br>Multiple modalities | Domain generalization<br>Subpopulation shift | [WILDS: A Benchmark of in-the-Wild Distribution Shifts](https://proceedings.mlr.press/v139/koh21a.html) |
 | **UDA-Bench** (2024) | Benchmark suite | Classification<br>Vision | Classical UDA<br>Protocol audit | [UDA-Bench: Revisiting Common Assumptions in Unsupervised Domain Adaptation Using a Standardized Framework](https://doi.org/10.1007/978-3-031-73013-9_12) |
 | **SKADA-Bench** (2025) | Benchmark suite | Classification<br>Regression<br>Multimodal | Classical UDA<br>Model selection | [SKADA-Bench: Benchmarking Unsupervised Domain Adaptation Methods with Realistic Validation on Diverse Modalities](https://openreview.net/forum?id=k9F63DV3Qe) |

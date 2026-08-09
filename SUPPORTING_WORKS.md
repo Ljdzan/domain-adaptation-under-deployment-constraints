@@ -1,14 +1,14 @@
 # Supporting works and contextual entries
 
-Foundations, theory, surveys, and evaluation studies cited by the manuscript. These works are kept outside the named DA-method count.
+Foundations, theory, surveys, and evaluation studies cited by the manuscript. These works are listed separately from the method catalogue.
 
 **Cited supporting works:** 46.
 
 | Resource | Type / manuscript role | Year | Primary paper | Code / project |
 |---|---|---:|---|---|
 | **CLIP** | Foundation-model prior<br>Vision-language pretrained prior | 2021 | [Learning Transferable Visual Models from Natural Language Supervision](https://proceedings.mlr.press/v139/radford21a.html) | [Code / project](https://github.com/openai/CLIP) |
-| **DINO** | Foundation-model prior<br>Self-supervised vision-transformer prior | 2021 | [Emerging Properties in Self-Supervised Vision Transformers](https://openaccess.thecvf.com/content/ICCV2021/html/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.html) | [Code / project (archived)](https://github.com/facebookresearch/dino) |
-| **MAE** | Foundation-model prior<br>Masked-autoencoder visual prior | 2022 | [Masked Autoencoders Are Scalable Vision Learners](https://openaccess.thecvf.com/content/CVPR2022/html/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.html) | [Code / project (archived)](https://github.com/facebookresearch/mae) |
+| **DINO** | Foundation-model prior<br>Self-supervised vision-transformer prior | 2021 | [Emerging Properties in Self-Supervised Vision Transformers](https://openaccess.thecvf.com/content/ICCV2021/html/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.html) | [Code / project](https://github.com/facebookresearch/dino) |
+| **MAE** | Foundation-model prior<br>Masked-autoencoder visual prior | 2022 | [Masked Autoencoders Are Scalable Vision Learners](https://openaccess.thecvf.com/content/CVPR2022/html/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.html) | [Code / project](https://github.com/facebookresearch/mae) |
 | **SAM** | Foundation-model prior<br>Promptable dense-prediction prior | 2023 | [Segment Anything](https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html) | [Code / project](https://github.com/facebookresearch/segment-anything) |
 | **Generative Adversarial Networks** | Generative foundation<br>Adversarial generative modeling foundation | 2014 | [Generative Adversarial Nets](https://proceedings.neurips.cc/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html) | - |
 | **DDPM** | Generative foundation<br>Denoising diffusion foundation | 2020 | [Denoising Diffusion Probabilistic Models](https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html) | [Code / project](https://github.com/hojonathanho/diffusion) |
@@ -44,7 +44,7 @@ Foundations, theory, surveys, and evaluation studies cited by the manuscript. Th
 | **PAC-Bayesian DA** | Theory<br>PAC-Bayesian domain-adaptation lens | 2016 | [A New PAC-Bayesian Perspective on Domain Adaptation](https://proceedings.mlr.press/v48/germain16.html) | - |
 | **Multiple-Source Adaptation Algorithms and Theory** | Theory<br>Algorithms and guarantees for multiple-source adaptation | 2018 | [Algorithms and Theory for Multiple-Source Adaptation](https://proceedings.neurips.cc/paper/2018/hash/2e2079d63348233d91cad1fa9b1361e9-Abstract.html) | - |
 | **Invariant Representation Limits** | Theory<br>Conditions under which invariant representations fail | 2019 | [On Learning Invariant Representations for Domain Adaptation](https://proceedings.mlr.press/v97/zhao19a.html) | - |
-| **Invariant Risk Minimization** | Theory<br>Invariant-learning objective and theory anchor | 2019 | [Invariant Risk Minimization](https://arxiv.org/abs/1907.02893) | [Code / project (archived)](https://github.com/facebookresearch/InvariantRiskMinimization) |
+| **Invariant Risk Minimization** | Theory<br>Invariant-learning objective and theory anchor | 2019 | [Invariant Risk Minimization](https://arxiv.org/abs/1907.02893) | [Code / project](https://github.com/facebookresearch/InvariantRiskMinimization) |
 | **Support and Invertibility** | Theory<br>Limits of invariant representations | 2019 | [Support and Invertibility in Domain-Invariant Representations](https://proceedings.mlr.press/v89/johansson19a.html) | - |
 | **Open-Set Recognition** | Uncertainty or calibration<br>Open-set recognition formulation | 2012 | [Toward Open Set Recognition](https://doi.org/10.1109/TPAMI.2012.256) | - |
 | **Modern Neural-Network Calibration** | Uncertainty or calibration<br>Calibration and temperature scaling foundation | 2017 | [On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html) | - |
@@ -55,7 +55,7 @@ Foundations, theory, surveys, and evaluation studies cited by the manuscript. Th
 
 ## Contextual entries
 
-These entries provide foundations, reusable interfaces, or deployment context for the manuscript and are not counted among the named DA methods.
+These entries provide foundations, reusable interfaces, or deployment context for the manuscript and are listed separately from the method catalogue.
 
 **Contextual entries:** 10.
 

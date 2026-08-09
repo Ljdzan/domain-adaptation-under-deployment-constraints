@@ -26,15 +26,21 @@ without supplying target labels. Second, a pretrained prior is not equivalent to
 an accessible source dataset; prompts, adapters, prototypes, caches, or other
 interface variables may instead define the feasible adaptation state.
 
-The manuscript's constrained objective is
+The manuscript casts adaptation as the constrained optimization
 
-```text
-minimize  label anchor + lambda * bridge proxy + gamma * stabilizer
-subject to the feasible update set induced by budgets and governance
-```
+$$
+\theta^* \in \arg\min_{\theta \in \Theta(\mathbf{b}, \mathcal{G})}
+\widehat{\mathcal{R}}_{\mathrm{anch}}(\theta)
++ \lambda\,\mathcal{L}_{\mathrm{bridge}}(\theta)
++ \gamma\,\Omega(\theta, \theta_0).
+$$
 
-The label anchor records admissible supervised information. The bridge is an
-observable proxy, such as alignment, translation consistency,
+Here, $\theta_0$ is the base model, while $\lambda \geq 0$ and $\gamma \geq 0$
+weight the bridge proxy and stabilizer, respectively.
+
+The label anchor represents supervised empirical risk derived from the labeled
+data admissible in the regime. The bridge is an observable proxy, such as
+alignment, translation consistency,
 pseudo-labeling, entropy, or a prompt-induced objective. The stabilizer limits
 undesired movement within the permitted update set. The template is diagnostic;
 it does not imply that every method optimizes an identical loss or that reducing
@@ -57,23 +63,22 @@ general guarantee or failure label to an entire method.
 
 ## Section 4 - Methodological Taxonomy
 
-The taxonomy is mechanism-first rather than strictly chronological. Its primary
-signature is the pairing of an update interface with a bridge proxy. The four
-families are reusable and may overlap:
+The taxonomy is mechanism-first rather than strictly chronological. Each family
+is characterized by a dominant update interface and bridge proxy. Mechanisms may
+recur across families, and individual methods may span more than one family:
 
-| Paradigm | Typical bridge | Typical update interface / retained state | Main deployment concern discussed in the manuscript |
+| Paradigm | Typical bridge | Typical update interface / retained state | Representative deployment concern discussed in the manuscript |
 |---|---|---|---|
 | **A. Statistical and Adversarial Feature Alignment** | Distribution discrepancy, optimal transport, or domain confusion | Encoder, feature extractor, and sometimes classifier | Negative transfer when global alignment is applied under label-space mismatch |
 | **B. Pixel-Level and Generative Transformation** | Translation, cycle/semantic consistency, or generative projection | Generator and task model | Semantic drift, artifacts, and generation cost |
 | **C. Self-Referential Adaptation in Source-Free and Test-Time Regimes** | Entropy, pseudo-labels, consistency, or self-supervision | Normalization parameters/statistics, selected layers, or compact modules; optional teacher, cache, or replay state | Confirmation bias, drift, collapse, and validation without an external anchor |
-| **D. Foundation-Model Priors and Interface Adaptation** | Prompt/prototype calibration, contrastive or consistency objectives | Fixed interface, prompts, adapters, prototypes, caches, prompt encoders, or task/mask decoders | Interface sensitivity, calibration, and state contamination |
+| **D. Foundation-Model Priors and Interface Adaptation** | Prompt/prototype calibration, contrastive or consistency objectives | Fixed interface, prompts, adapters, prototypes, caches, prompt encoders, or task/mask decoders | Interface fragility, prompt sensitivity, cache/prototype pollution, and calibration error |
 
 The families are navigation aids rather than mutually exclusive scientific
-classes. Qualitative deployment cost also depends on the backbone, input,
-hardware, update frequency, retained state, and evaluation protocol.
-A small trainable state does not by itself imply real-time efficiency; the full
-adaptation path, update frequency, and retained state determine deployment
-overhead.
+classes. Qualitative deployment cost depends on the backbone, input resolution,
+batch size, hardware, numerical precision, update frequency, retained state, and
+evaluation protocol. A small trainable state alone therefore does not establish
+real-time efficiency.
 
 ## Section 5 - Challenges in Compound and Dynamic Deployment
 
@@ -95,7 +100,7 @@ general solutions.
 ## Section 6 - Evidence and Playbook
 
 The evidence audit relates empirical claims to their deployment conditions. A
-comparison is easier to interpret when it reports:
+deployable empirical claim should explicitly report:
 
 - the four-axis coordinates of the evaluated protocol;
 - the selection channel used for tuning, checkpointing, thresholding, and
@@ -108,9 +113,7 @@ comparison is easier to interpret when it reports:
   including base versus adaptation-inclusive latency, retained state, and memory
   under the stated hardware and update protocol.
 
-The audit targets coverage gaps, selection-channel mismatch, and metric
-mismatch. Target-label-based selection in strict SFDA or TTA is an oracle upper
-bound rather than deployable evidence.
-
-The companion pages link the methods, supporting works, and benchmarks
-discussed in the manuscript.
+The audit focuses on coverage gaps, selection-channel mismatch, and metric
+mismatch. Target-label-based selection in strict SFDA or TTA should be reported
+as an oracle-selected reference or upper bound, rather than as evidence of
+deployable performance.
