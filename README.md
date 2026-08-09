@@ -5,20 +5,20 @@ Companion repository for the survey manuscript:
 > **Domain Adaptation Under Deployment Constraints: A Unified Four-Axis Space,
 > Evolutionary Paradigms, and System-Level Crises**
 
-The [method catalogue](METHODS.md) publicly lists 92 domain adaptation methods
-cited or shown in the manuscript. They are organized around the four
-non-exclusive methodological paradigms in Section 4, with multi-paradigm methods
-listed separately. Each entry links to its primary paper and, where applicable,
-a public project or implementation page.
-Supporting works and benchmarks are listed separately and are not counted as DA
-methods. The catalogue is a reading guide rather than a comparative ranking.
+The [method catalogue](METHODS.md) publicly lists 92 method entries cited or
+shown in the manuscript's domain-adaptation discussion. They are organized
+around the four non-exclusive methodological paradigms in Section 4;
+cross-paradigm entries show the relevant paradigm combination. Each entry links
+to its primary paper and, where applicable, a public project or implementation
+page. Supporting works and benchmarks are listed separately. The catalogue is a
+reading guide rather than a comparative ranking.
 
 ## Contents
 
 | Page | Scope |
 |---|---|
-| [Method catalogue](METHODS.md) | 92 DA method entries organized around the manuscript's four non-exclusive paradigms |
-| [Supporting works](SUPPORTING_WORKS.md) | 46 supporting works and 10 contextual entries kept outside the named-method count |
+| [Method catalogue](METHODS.md) | 92 method entries from the manuscript's domain-adaptation discussion |
+| [Supporting works](SUPPORTING_WORKS.md) | 46 supporting works and 10 contextual entries listed separately from the method catalogue |
 | [Benchmarks and datasets](BENCHMARKS.md) | 11 benchmarks and datasets cited in the manuscript |
 | [Manuscript framework](MANUSCRIPT_FRAMEWORK.md) | Concise guide to Sections 2–6 |
 
