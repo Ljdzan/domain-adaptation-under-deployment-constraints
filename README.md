@@ -9,7 +9,7 @@ The [method catalogue](METHODS.md) publicly lists 92 domain adaptation methods
 cited or shown in the manuscript. They are organized around the four
 non-exclusive methodological paradigms in Section 4, with multi-paradigm methods
 listed separately. Each entry links to its primary paper and, where applicable,
-the current manuscript reference and a public project or implementation page.
+a public project or implementation page.
 Supporting works and benchmarks are listed separately and are not counted as DA
 methods. The catalogue is a reading guide rather than a comparative ranking.
 
