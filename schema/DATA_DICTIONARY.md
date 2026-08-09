@@ -134,8 +134,7 @@ The v1.1 `modality` field is a legacy survey-navigation field: it mixes input
 modality (`vision`, `language`, `multimodal`) with specialized application
 contexts (`medical_imaging`, `remote_sensing`) and one domain relation
 (`synthetic_to_real`). Downstream analyses must not treat it as a normalized
-scientific ontology. A future major schema should split it into
-`input_modality`, `application_domain`, and `domain_relation`.
+scientific ontology.
 
 ### Four-axis enums
 
@@ -232,12 +231,9 @@ A blank `code_url` is valid only with `not_verified` or `no_public_code`.
 `community_only` require a non-empty URL; a community URL must never be
 presented as official code.
 
-Mechanism, Four-Axis, risk, selection, and footprint fields are coarse
-method-level **curator classifications**. They are not lossless experiment-level
-metadata and must not be quoted as author-reported claims without checking the
-primary paper. Rows whose notes identify a primary-source correction have
-received an additional item-level audit; the remaining profiles are released
-as reviewable curation, not as a claim of exhaustive method-specific annotation.
+Mechanism, Four-Axis, risk, selection, and footprint fields are repository-level
+method summaries, not experiment-level measurements reported by every cited
+paper. Consult the primary paper before reusing them as study-specific claims.
 
 ## `data/supporting_resources.csv`
 

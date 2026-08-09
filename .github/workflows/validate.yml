@@ -12,9 +12,8 @@ on:
       - "tests/**"
       - "docs/**"
       - "*.md"
-      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/**"
       - "CITATION.cff"
-      - ".github/workflows/validate.yml"
   pull_request:
     paths:
       - "data/**"
@@ -25,9 +24,8 @@ on:
       - "tests/**"
       - "docs/**"
       - "*.md"
-      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/**"
       - "CITATION.cff"
-      - ".github/workflows/validate.yml"
   schedule:
     - cron: "17 3 * * 0"
   workflow_dispatch:
