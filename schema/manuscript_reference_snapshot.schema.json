@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/schema/manuscript_reference_snapshot.schema.json",
+  "title": "Compiled manuscript reference snapshot record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manuscript_ref", "bib_key", "year", "paper_title", "catalogue_records"],
+  "properties": {
+    "manuscript_ref": {"type": "integer", "minimum": 1, "maximum": 157},
+    "bib_key": {"type": "string", "pattern": "^ref[A-Za-z0-9]+$"},
+    "year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+    "paper_title": {"type": "string", "minLength": 1},
+    "catalogue_records": {"type": "string", "minLength": 1}
+  },
+  "x-csv": {
+    "header": ["manuscript_ref", "bib_key", "year", "paper_title", "catalogue_records"],
+    "delimiter": ",",
+    "multiValueDelimiter": ";",
+    "nullEncoding": ""
+  }
+}

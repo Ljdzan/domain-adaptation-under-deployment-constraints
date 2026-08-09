@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
+import os
 import socket
 import sys
 import time
@@ -17,7 +19,7 @@ from urllib.parse import urlparse
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-USER_AGENT = "DA-survey-catalogue-link-check/1.0 (+https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints)"
+USER_AGENT = "DA-survey-catalogue-link-check/1.1 (+https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints)"
 
 
 @dataclass(frozen=True)
@@ -77,7 +79,7 @@ def probe(url: str, timeout: float, retries: int) -> ProbeResult:
             try:
                 status = request_url(url, "HEAD", timeout)
             except urllib.error.HTTPError as exc:
-                if exc.code in {400, 405, 501}:
+                if exc.code in {400, 404, 405, 410, 501}:
                     status = request_url(url, "GET", timeout)
                 else:
                     raise
@@ -90,7 +92,11 @@ def probe(url: str, timeout: float, retries: int) -> ProbeResult:
             if exc.code in {401, 403, 405, 429}:
                 return ProbeResult(url, "restricted", f"HTTP {exc.code}")
             if exc.code in {404, 410}:
-                return ProbeResult(url, "broken", f"HTTP {exc.code}")
+                last_detail = f"HTTP {exc.code} after HEAD/GET verification"
+                if attempt == retries:
+                    return ProbeResult(url, "broken", last_detail)
+                time.sleep(0.5 * (attempt + 1))
+                continue
             last_detail = f"HTTP {exc.code}"
         except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as exc:
             last_detail = str(getattr(exc, "reason", exc))
@@ -133,6 +139,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timeout", type=float, default=12.0)
     parser.add_argument("--retries", type=int, default=1)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument(
+        "--json-output",
+        type=Path,
+        help="write an actionable machine-readable live-link report",
+    )
     return parser
 
 
@@ -166,6 +177,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     unique_urls = sorted({link.url for link in links})
+    links_by_url: dict[str, list[Link]] = {}
+    for link in links:
+        links_by_url.setdefault(link.url, []).append(link)
     print(f"Validated URL syntax for {len(unique_urls)} unique links.")
     if not args.online:
         return 0
@@ -185,15 +199,58 @@ def main(argv: list[str] | None = None) -> int:
         counts[result.status] = counts.get(result.status, 0) + 1
         if result.status == "broken":
             broken += 1
-            print(f"BROKEN: {result.url} ({result.detail})", file=sys.stderr)
-        elif result.status in {"restricted", "indeterminate"}:
+            locations = ", ".join(
+                f"{item.record_id}:{item.field}@{item.line}"
+                for item in links_by_url[result.url]
+            )
             print(
-                f"WARNING: {result.url} ({result.status}: {result.detail})",
+                f"BROKEN: {result.url} ({result.detail}; {locations})",
+                file=sys.stderr,
+            )
+        elif result.status in {"restricted", "indeterminate"}:
+            locations = ", ".join(
+                f"{item.record_id}:{item.field}@{item.line}"
+                for item in links_by_url[result.url]
+            )
+            print(
+                f"WARNING: {result.url} ({result.status}: {result.detail}; "
+                f"{locations})",
                 file=sys.stderr,
             )
 
     summary = ", ".join(f"{key}={value}" for key, value in sorted(counts.items()))
     print(f"Live link probe complete: {summary}.")
+    if args.json_output:
+        report = {
+            "summary": dict(sorted(counts.items())),
+            "strict_failure_count": broken,
+            "results": [
+                {
+                    "url": result.url,
+                    "status": result.status,
+                    "detail": result.detail,
+                    "records": [
+                        {
+                            "record_id": link.record_id,
+                            "field": link.field,
+                            "line": link.line,
+                        }
+                        for link in links_by_url[result.url]
+                    ],
+                }
+                for result in sorted(results, key=lambda item: item.url)
+            ],
+        }
+        args.json_output.parent.mkdir(parents=True, exist_ok=True)
+        args.json_output.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with Path(summary_path).open("a", encoding="utf-8") as handle:
+            handle.write("## Advisory live-link audit\n\n")
+            handle.write(f"{summary}. Definite 404/410 results: {broken}.\n")
     return 1 if args.strict and broken else 0
 
 

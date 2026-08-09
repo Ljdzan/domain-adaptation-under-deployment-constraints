@@ -71,7 +71,7 @@ The CSV encodes the main Table 2 dimensions as curator-level summaries:
 
 | Current field | Table 2 or Section 4 role |
 |---|---|
-| `entry_type` | distinguishes named methods from typed cross-mechanism anchors; other resource classes are stored separately |
+| `entry_type` | distinguishes named methods from manuscript context entries; other resource classes are stored separately |
 | `paradigm` | dominant navigation label A-D or an explicit hybrid/cross-cutting label |
 | `update_locus` | input, latent feature, normalization, full backbone, classifier, prompt, adapter, prototype, cache, decoder, or other state |
 | `bridge_proxy` | method-specific observable bridge signal |

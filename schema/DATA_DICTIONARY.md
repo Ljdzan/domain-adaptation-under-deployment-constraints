@@ -15,31 +15,40 @@ This directory defines the machine-readable companion data for the manuscript bu
 - Primary-paper URL priority is DOI, official conference or journal page, PMLR/OpenReview, then arXiv.
 - `code_url` is populated only for an author- or institution-maintained implementation, except when `code_status=community_only`.
 - Empty strings are not the same as `unknown`. The allowed empty-field cases are documented below.
+- Each CSV has a row schema in this directory. The standard-library validator
+  enforces headers, controlled values, cross-file semantics, and release counts;
+  the JSON schemas provide portable field contracts for downstream reuse.
 
 ## Expected record counts
 
 | File | Records | Stable ID prefix |
 |---|---:|---|
-| `data/methods.csv` | 102 | `m-` |
-| `data/supporting_resources.csv` | 35 | `sr-` |
+| `data/methods.csv` | 102 (92 methods + 10 context entries) | `m-` |
+| `data/supporting_resources.csv` | 46 | `sr-` |
 | `data/benchmarks.csv` | 11 | `bm-` or `ds-` |
 | `data/figure5_mapping.csv` | 13 | Links to the IDs above |
+| `data/manuscript_reference_snapshot.csv` | 157 | Revision-specific bibliography baseline |
+
+[`metadata/manuscript_snapshot.json`](../metadata/manuscript_snapshot.json)
+records the source-file SHA-256 hashes, catalogue counts, snapshot hash, and
+repository version used for this release. Manuscript files themselves are not
+published in this repository.
 
 ## `data/methods.csv`
 
-The authoritative catalog of named methods and cross-mechanism anchors. Its exact column order is also recorded under `x-csv.header` in `methods.schema.json`.
+The authoritative catalog of named methods and manuscript context entries. Its exact column order is also recorded under `x-csv.header` in `methods.schema.json`.
 
 | Column | Type | Required | Meaning |
 |---|---|---:|---|
 | `method_id` | stable ID | yes | Unique `m-` identifier. |
 | `canonical_name` | text | yes | Preferred public display name. |
 | `aliases` | token/text list | no | Alternative acronyms or Figure 5 labels, separated by semicolons. |
-| `entry_type` | enum | yes | `method` or `cross_mechanism_anchor`. |
+| `entry_type` | enum | yes | `method`, or the internal `cross_mechanism_anchor` token for a context entry that is not counted as a DA method. |
 | `year` | integer | yes | Publication year from the current bibliography. |
 | `paradigm` | enum | yes | Dominant mechanism family or hybrid. |
 | `regime` | enum list | yes | Deployment regime tokens. |
 | `task` | enum list | yes | Primary task classes used by this index; multiple documented tasks may be separated by semicolons. |
-| `modality` | enum | yes | Primary modality class used by this index. |
+| `modality` | enum | yes | Survey-facing modality/application context used by this release. |
 | `bridge_proxy` | token list | yes | Observable proxy used to connect source/prior and target. |
 | `anchor` | token list | yes | Permissible label or model anchor. |
 | `stabilizer` | token list | yes | Explicit stabilizer; `none_explicit` when absent. |
@@ -69,8 +78,8 @@ The authoritative catalog of named methods and cross-mechanism anchors. Its exac
 
 `entry_type`
 
-- `method`
-- `cross_mechanism_anchor`
+- `method`: a named adaptation method in the manuscript
+- `cross_mechanism_anchor`: a foundation, reusable interface, or baseline used as manuscript context and not counted as a DA method
 
 `paradigm`
 
@@ -115,10 +124,18 @@ The authoritative catalog of named methods and cross-mechanism anchors. Its exac
 
 - `vision`
 - `vision_language`
+- `language`
 - `multimodal`
 - `remote_sensing`
 - `medical_imaging`
 - `synthetic_to_real`
+
+The v1.1 `modality` field is a legacy survey-navigation field: it mixes input
+modality (`vision`, `language`, `multimodal`) with specialized application
+contexts (`medical_imaging`, `remote_sensing`) and one domain relation
+(`synthetic_to_real`). Downstream analyses must not treat it as a normalized
+scientific ontology. A future major schema should split it into
+`input_modality`, `application_domain`, and `domain_relation`.
 
 ### Four-axis enums
 
@@ -131,7 +148,7 @@ Axis 1:
 - `no_target_labels`
 - `no_target_data`: the cited mechanism does not consume a target domain/data stream
 - `target_text_only`: target-domain information is supplied as text, without target images
-- `not_applicable`: the cited cross-mechanism anchor has no target-supervision coordinate
+- `not_applicable`: the cited context entry has no target-supervision coordinate
 - `mixed_or_unspecified`
 
 Axis 2:
@@ -203,15 +220,24 @@ Axis 4:
 
 - `official_active`: author/institution repository verified and not known to be archived
 - `official_archived`: author/institution repository is archived or read-only
+- `official_deprecated`: official repository remains accessible, but its
+  maintainers explicitly mark it obsolete or superseded
 - `project_page_only`: verified author/institution project page, but no code repository
 - `not_verified`: no official implementation was confirmed during this audit
 - `no_public_code`: a primary source explicitly indicates no public implementation
 - `community_only`: only a non-author/community implementation is linked
 
 A blank `code_url` is valid only with `not_verified` or `no_public_code`.
-`official_active`, `official_archived`, `project_page_only`, and
+`official_active`, `official_archived`, `official_deprecated`, `project_page_only`, and
 `community_only` require a non-empty URL; a community URL must never be
 presented as official code.
+
+Mechanism, Four-Axis, risk, selection, and footprint fields are coarse
+method-level **curator classifications**. They are not lossless experiment-level
+metadata and must not be quoted as author-reported claims without checking the
+primary paper. Rows whose notes identify a primary-source correction have
+received an additional item-level audit; the remaining profiles are released
+as reviewable curation, not as a claim of exhaustive method-specific annotation.
 
 ## `data/supporting_resources.csv`
 
@@ -273,7 +299,10 @@ Every benchmark/dataset row requires a verified `paper_url`. `homepage_url` is o
 | `current_ref` | Correct current manuscript number, when one exists. |
 | `bib_key` | Current bibliography key, when one exists. |
 | `mapping_status` | Controlled resolution status. |
-| `paradigm` | Figure marker paradigm. |
+| `figure_marker_paradigm` | Shape/paradigm encoded in the printed figure. |
+| `catalogue_paradigm` | Separate catalogue classification; blank for a prior-only resource. |
+| `figure_marker_label_space` | Axis-3 colour meaning printed in the figure (`closed_set` and/or `open_partial_universal`). |
+| `figure_marker_components` | Literal colour/shape components, such as `blue_circle` or `blue_triangle;yellow_triangle`. |
 | `zone` | Figure deployment zone. |
 | `notes` | Human-readable mapping explanation. |
 
@@ -297,12 +326,28 @@ Known exceptions:
 - Figure 5's `EATE` resolves to canonical `EATA`.
 - Figure 5's `CLIP-TTA` resolves to TDA.
 - DINO-FT is a baseline over the DINO prior. It links to `sr-dino`; Ref. [139] is not a standalone DINO-FT method paper.
+- OpenMax has a Paradigm-A circle in the figure while remaining a
+  `cross_cutting` catalogue anchor; both facts are stored separately.
+
+## `data/manuscript_reference_snapshot.csv`
+
+| Column | Meaning |
+|---|---|
+| `manuscript_ref` | Compiled numeric reference, contiguous from 1 to 157. |
+| `bib_key` | Stable manuscript bibliography key. |
+| `year`, `paper_title` | Release-time bibliography metadata. |
+| `catalogue_records` | One or more typed stable IDs joined to the reference. |
+
+The default bibliography check requires the catalogue key/reference set to
+match this committed snapshot exactly. The optional `--aux/--bib` mode then
+checks the snapshot against private local manuscript sources at release time.
 
 ## Null and integrity policy
 
 - In CSV, a permitted null is encoded as an empty field.
 - When converting to JSON, empty `manuscript_ref` and `bib_key` become JSON `null`.
-- In `methods.csv`, only 3C-GAN may have empty `manuscript_ref` and `bib_key`.
+- In `methods.csv`, only the explicitly documented figure-only entry 3C-GAN
+  may have empty `manuscript_ref` and `bib_key`.
 - Every other method's `bib_key` must exist in the current bibliography and its reference number must match the current `.aux`.
 - Every method must have a non-empty primary `paper_url`.
 - IDs and canonical names are unique within each file.

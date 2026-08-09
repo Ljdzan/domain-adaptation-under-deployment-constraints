@@ -27,6 +27,8 @@ from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_METHOD_COUNT = 102
+EXPECTED_SUPPORTING_RESOURCE_COUNT = 46
+EXPECTED_BENCHMARK_COUNT = 11
 EXPECTED_FIGURE5_COUNT = 13
 
 METHOD_FIELDS = (
@@ -75,7 +77,10 @@ FIGURE5_FIELDS = (
     "current_ref",
     "bib_key",
     "mapping_status",
-    "paradigm",
+    "figure_marker_paradigm",
+    "catalogue_paradigm",
+    "figure_marker_label_space",
+    "figure_marker_components",
     "zone",
     "notes",
 )
@@ -118,6 +123,7 @@ PARADIGMS = {"A", "B", "C", "D", "A/C", "B/C", "C/D", "cross_cutting"}
 CODE_STATUSES = {
     "official_active",
     "official_archived",
+    "official_deprecated",
     "project_page_only",
     "not_verified",
     "no_public_code",
@@ -144,6 +150,23 @@ MAPPING_STATUSES = {
     "bibliography_unmapped",
     "prior_only",
 }
+
+FIGURE_MARKER_PARADIGMS = {"A", "B", "C", "D", "A/C", "B/C", "C/D"}
+FIGURE_MARKER_LABEL_SPACES = {"closed_set", "open_partial_universal"}
+FIGURE_MARKER_COMPONENTS = {
+    "blue_circle",
+    "orange_circle",
+    "blue_diamond",
+    "blue_triangle",
+    "yellow_triangle",
+    "red_star",
+}
+FIGURE5_ZONES = {
+    "zone_i_old_world",
+    "zone_ii_source_free",
+    "zone_iii_frontier",
+}
+UNMAPPED_METHOD_IDS = {"m-3c-gan"}
 
 AXIS_ENUMS = {
     "axis_1_target_supervision": {
@@ -220,6 +243,7 @@ TASKS = {
 MODALITIES = {
     "vision",
     "vision_language",
+    "language",
     "multimodal",
     "remote_sensing",
     "medical_imaging",
@@ -260,10 +284,23 @@ REQUIRED_METHOD_VALUES = (
     "year",
     "paradigm",
     "regime",
+    "task",
+    "modality",
+    "bridge_proxy",
+    "anchor",
+    "stabilizer",
+    "update_locus",
+    "feasible_update_set",
+    "retained_state",
     "axis_1_target_supervision",
     "axis_2_source_access",
     "axis_3_label_space",
     "axis_4_target_protocol",
+    "primary_failure_surface",
+    "compound_crisis",
+    "selection_channel",
+    "resource_footprint",
+    "manuscript_section",
     "paper_title",
     "paper_url",
     "code_status",
@@ -388,6 +425,23 @@ def validate_schema_contract(path: Path, diagnostics: Diagnostics) -> None:
                 f"{path}: x-controlled-values for {field_name} disagrees with "
                 "validate_data.py"
             )
+
+
+def validate_auxiliary_schema_contract(
+    path: Path, expected_header: tuple[str, ...], diagnostics: Diagnostics
+) -> None:
+    if not path.is_file():
+        diagnostics.error(f"missing schema file: {path}")
+        return
+    try:
+        schema = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        diagnostics.error(f"could not parse {path}: {exc}")
+        return
+    if schema.get("x-csv", {}).get("header") != list(expected_header):
+        diagnostics.error(
+            f"{path}: x-csv.header must match its authoritative CSV header"
+        )
 
 
 def is_http_url(value: str) -> bool:
@@ -546,15 +600,16 @@ def validate_methods(
         if code_status in {
             "official_active",
             "official_archived",
+            "official_deprecated",
             "project_page_only",
             "community_only",
         } and not code_url:
             diagnostics.error(
                 f"{where}: code_status {code_status!r} requires a code_url"
             )
-        if code_status == "no_public_code" and code_url:
+        if code_status in {"not_verified", "no_public_code"} and code_url:
             diagnostics.error(
-                f"{where}: no_public_code cannot be combined with a code_url"
+                f"{where}: code_status {code_status!r} cannot be combined with a code_url"
             )
 
         verified = row.get("last_verified", "")
@@ -602,15 +657,17 @@ def validate_methods(
                     f"{previous_key!r} and {bib_key!r}"
                 )
 
-        # The Figure 5 3C-GAN label is the sole catalogue entry whose paper is
-        # absent from the current manuscript bibliography snapshot.
-        if not manuscript_ref and not bib_key and method_id != "m-3c-gan":
+        # Figure-only labels can be identified without fabricating a bibliography
+        # mapping.  They remain explicit exceptions until the manuscript itself
+        # contains the corresponding primary-paper key.
+        if not manuscript_ref and not bib_key and method_id not in UNMAPPED_METHOD_IDS:
             diagnostics.error(
-                f"{where}: only m-3c-gan may omit manuscript_ref and bib_key"
+                f"{where}: only {sorted(UNMAPPED_METHOD_IDS)} may omit "
+                "manuscript_ref and bib_key"
             )
-        if method_id == "m-3c-gan" and (manuscript_ref or bib_key):
+        if method_id in UNMAPPED_METHOD_IDS and (manuscript_ref or bib_key):
             diagnostics.error(
-                f"{where}: m-3c-gan must remain explicitly bibliography-unmapped "
+                f"{where}: {method_id} must remain explicitly bibliography-unmapped "
                 "until the manuscript snapshot itself contains its citation"
             )
 
@@ -701,16 +758,25 @@ def validate_supporting_resources(
         if code_status in {
             "official_active",
             "official_archived",
+            "official_deprecated",
             "project_page_only",
             "community_only",
         } and not row.get("code_url", ""):
             diagnostics.error(f"{where}: code_status {code_status!r} requires code_url")
-        if code_status == "no_public_code" and row.get("code_url", ""):
-            diagnostics.error(f"{where}: no_public_code cannot have code_url")
+        if code_status in {"not_verified", "no_public_code"} and row.get(
+            "code_url", ""
+        ):
+            diagnostics.error(
+                f"{where}: code_status {code_status!r} cannot have code_url"
+            )
 
         verified = row.get("last_verified", "")
         try:
-            dt.date.fromisoformat(verified)
+            verified_date = dt.date.fromisoformat(verified)
+            if verified_date > today:
+                diagnostics.error(
+                    f"{where}: last_verified {verified!r} is later than the runner's date"
+                )
         except ValueError:
             diagnostics.error(f"{where}: last_verified must be a valid YYYY-MM-DD date")
 
@@ -798,7 +864,11 @@ def validate_benchmarks(
             )
         verified = row.get("last_verified", "")
         try:
-            dt.date.fromisoformat(verified)
+            verified_date = dt.date.fromisoformat(verified)
+            if verified_date > today:
+                diagnostics.error(
+                    f"{where}: last_verified {verified!r} is later than the runner's date"
+                )
         except ValueError:
             diagnostics.error(f"{where}: last_verified must be a valid YYYY-MM-DD date")
 
@@ -852,7 +922,16 @@ def validate_figure5(
     for row in rows:
         line = row["__line__"]
         where = f"{path}:{line}"
-        for field_name in ("figure_order", "figure5_label", "mapping_status"):
+        for field_name in (
+            "figure_order",
+            "figure5_label",
+            "canonical_name",
+            "mapping_status",
+            "figure_marker_paradigm",
+            "figure_marker_label_space",
+            "figure_marker_components",
+            "zone",
+        ):
             if not row.get(field_name, ""):
                 diagnostics.error(f"{where}: required field {field_name!r} is blank")
 
@@ -911,6 +990,13 @@ def validate_figure5(
                     f"{where}: supporting_resource_id {supporting_resource_id!r} does "
                     "not reference data/supporting_resources.csv"
                 )
+            if supporting_resource_id in referenced_ids:
+                diagnostics.error(
+                    f"{where}: supporting_resource_id {supporting_resource_id!r} is "
+                    "mapped more than once in Figure 5"
+                )
+            else:
+                referenced_ids[supporting_resource_id] = line
 
         canonical = row.get("canonical_name", "")
         resource = resources_by_id.get(supporting_resource_id) if supporting_resource_id else None
@@ -918,6 +1004,13 @@ def validate_figure5(
         if method and canonical and canonical != method.get("canonical_name", ""):
             diagnostics.error(
                 f"{where}: canonical_name differs from methods.csv for {method_id!r}"
+            )
+        if resource and row.get("mapping_status", "") != "prior_only" and canonical != resource.get(
+            "canonical_name", ""
+        ):
+            diagnostics.error(
+                f"{where}: canonical_name differs from supporting_resources.csv for "
+                f"{supporting_resource_id!r}"
             )
 
         mapping_status = row.get("mapping_status", "")
@@ -956,6 +1049,27 @@ def validate_figure5(
                 f"{where}: mapped Figure 5 entries require current_ref and bib_key"
             )
 
+        if mapping_status == "exact":
+            if label != canonical:
+                diagnostics.error(
+                    f"{where}: exact mappings require figure5_label == canonical_name"
+                )
+            if displayed_ref != current_ref:
+                diagnostics.error(
+                    f"{where}: exact mappings require displayed_ref == current_ref"
+                )
+        if mapping_status == "label_corrected" and label == canonical:
+            diagnostics.error(
+                f"{where}: label_corrected requires a displayed/canonical label difference"
+            )
+        if mapping_status == "alias_resolved":
+            aliases = set(split_multi(method.get("aliases", ""))) if method else set()
+            if label not in aliases:
+                diagnostics.error(
+                    f"{where}: alias_resolved label {label!r} is absent from the "
+                    "linked method's aliases"
+                )
+
         if mapping_status == "prior_only" and not supporting_resource_id:
             diagnostics.error(
                 f"{where}: prior_only must reference supporting_resource_id"
@@ -965,10 +1079,53 @@ def validate_figure5(
                 f"{where}: supporting_resource_id is reserved for prior_only mappings"
             )
 
-        figure_paradigm = row.get("paradigm", "")
-        if method and figure_paradigm and figure_paradigm != method.get("paradigm", ""):
+        figure_paradigm = row.get("figure_marker_paradigm", "")
+        if figure_paradigm not in FIGURE_MARKER_PARADIGMS:
             diagnostics.error(
-                f"{where}: paradigm differs from methods.csv for {method_id!r}"
+                f"{where}: figure_marker_paradigm must be one of "
+                f"{sorted(FIGURE_MARKER_PARADIGMS)}"
+            )
+        catalogue_paradigm = row.get("catalogue_paradigm", "")
+        if method and catalogue_paradigm != method.get("paradigm", ""):
+            diagnostics.error(
+                f"{where}: catalogue_paradigm must match methods.csv for {method_id!r}"
+            )
+        if resource and catalogue_paradigm:
+            diagnostics.error(
+                f"{where}: a supporting-resource mapping must leave "
+                "catalogue_paradigm blank"
+            )
+        marker_label_spaces = set(
+            split_multi(row.get("figure_marker_label_space", ""))
+        )
+        if not marker_label_spaces or not marker_label_spaces <= FIGURE_MARKER_LABEL_SPACES:
+            diagnostics.error(
+                f"{where}: figure_marker_label_space must use values from "
+                f"{sorted(FIGURE_MARKER_LABEL_SPACES)}"
+            )
+        marker_components = set(split_multi(row.get("figure_marker_components", "")))
+        if not marker_components or not marker_components <= FIGURE_MARKER_COMPONENTS:
+            diagnostics.error(
+                f"{where}: figure_marker_components must use values from "
+                f"{sorted(FIGURE_MARKER_COMPONENTS)}"
+            )
+        has_blue = any(component.startswith("blue_") for component in marker_components)
+        has_open_color = any(
+            component.startswith(("orange_", "yellow_", "red_"))
+            for component in marker_components
+        )
+        if has_blue != ("closed_set" in marker_label_spaces):
+            diagnostics.error(
+                f"{where}: blue marker components must correspond to closed_set"
+            )
+        if has_open_color != ("open_partial_universal" in marker_label_spaces):
+            diagnostics.error(
+                f"{where}: orange/yellow/red marker components must correspond to "
+                "open_partial_universal"
+            )
+        if row.get("zone", "") not in FIGURE5_ZONES:
+            diagnostics.error(
+                f"{where}: zone must be one of {sorted(FIGURE5_ZONES)}"
             )
 
     if orders:
@@ -1012,6 +1169,21 @@ def build_parser() -> argparse.ArgumentParser:
         default=REPO_ROOT / "schema" / "methods.schema.json",
         help="path to the row-level methods schema",
     )
+    parser.add_argument(
+        "--supporting-schema",
+        type=Path,
+        default=REPO_ROOT / "schema" / "supporting_resources.schema.json",
+    )
+    parser.add_argument(
+        "--benchmarks-schema",
+        type=Path,
+        default=REPO_ROOT / "schema" / "benchmarks.schema.json",
+    )
+    parser.add_argument(
+        "--figure5-schema",
+        type=Path,
+        default=REPO_ROOT / "schema" / "figure5_mapping.schema.json",
+    )
     return parser
 
 
@@ -1020,6 +1192,15 @@ def main(argv: list[str] | None = None) -> int:
     diagnostics = Diagnostics()
 
     validate_schema_contract(args.schema, diagnostics)
+    validate_auxiliary_schema_contract(
+        args.supporting_schema, SUPPORTING_RESOURCE_FIELDS, diagnostics
+    )
+    validate_auxiliary_schema_contract(
+        args.benchmarks_schema, BENCHMARK_FIELDS, diagnostics
+    )
+    validate_auxiliary_schema_contract(
+        args.figure5_schema, FIGURE5_FIELDS, diagnostics
+    )
 
     method_header, method_rows = read_csv(args.methods, diagnostics)
     figure_header, figure_rows = read_csv(args.figure5, diagnostics)
@@ -1061,6 +1242,17 @@ def main(argv: list[str] | None = None) -> int:
             f"{args.methods}: expected the manuscript's {EXPECTED_METHOD_COUNT} unique "
             "catalogue entries, "
             f"found {len(method_rows)}"
+        )
+    if resource_rows and len(resource_rows) != EXPECTED_SUPPORTING_RESOURCE_COUNT:
+        diagnostics.error(
+            f"{args.supporting_resources}: expected "
+            f"{EXPECTED_SUPPORTING_RESOURCE_COUNT} supporting resources in the "
+            f"current snapshot, found {len(resource_rows)}"
+        )
+    if benchmark_rows and len(benchmark_rows) != EXPECTED_BENCHMARK_COUNT:
+        diagnostics.error(
+            f"{args.benchmarks}: expected {EXPECTED_BENCHMARK_COUNT} benchmarks in "
+            f"the current snapshot, found {len(benchmark_rows)}"
         )
     diagnostics.report()
 

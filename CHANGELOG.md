@@ -5,6 +5,44 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 for the repository data model and generated views.
 
+## [1.1.0] - 2026-08-09
+
+### Added
+
+- A committed 157-reference manuscript snapshot and SHA-256 manifest, making
+  full bibliography coverage independently checkable in public CI without
+  publishing the manuscript sources.
+- Human-readable supporting-resource, benchmark, and complete reference
+  crosswalk pages, plus stable method/resource anchors.
+- Eleven previously uncovered manuscript references, bringing the public
+  bibliography crosswalk from 146 to 157 unique keys.
+- Figure 5 marker-shape and Axis-3 colour metadata, kept separate from catalogue
+  paradigm classification.
+
+### Corrected
+
+- Corrected the SWR/NSP, HSG/SPA, and DIFO identities that had been conflated
+  with NOTE, ViDA, and FMML respectively.
+- Corrected Open Set DA, U2K, and GTA5 primary links; updated DANN, RTN, MAE,
+  and DINO verification states.
+- Added verified author/institution implementations for ADDA, DIRT-T, CORAL,
+  UCon, LEAD, TTT, U2K, CoLA, DIFO, DAPL, AD-CLIP, PODA, DAMP, ULDA, R-TPT,
+  M3SDA, gPerXAN, and MSLC-TSD.
+- Refined primary-source mechanism profiles for AdaBN, DIRT-T, and DSN, and
+  corrected TPT's per-sample test-time protocol.
+- Reconciled the inclusion policy and Four-Axis documentation with the fields
+  and enums actually implemented by the v1.1 schema.
+
+### Changed
+
+- Clarified that the main catalogue contains 92 named methods and 10 contextual
+  entries, rather than describing all 102 records as methods.
+- Simplified the public README around the manuscript catalogue, Four-Axis
+  problem space, and four methodological paradigms.
+- Strengthened validation for record counts, required values, code-status/URL
+  contracts, Figure 5 semantics, generated views, and exact full-bibliography
+  coverage.
+
 ## [1.0.0] - 2026-08-08
 
 ### Added
@@ -40,3 +78,4 @@ for the repository data model and generated views.
   proceedings pages where authoritative records were available.
 
 [1.0.0]: https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/releases/tag/v1.0.0
+[1.1.0]: https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/releases/tag/v1.1.0

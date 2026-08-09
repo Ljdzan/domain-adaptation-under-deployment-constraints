@@ -5,12 +5,22 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_REFERENCE_COUNT = 157
+SNAPSHOT_FIELDS = (
+    "manuscript_ref",
+    "bib_key",
+    "year",
+    "paper_title",
+    "catalogue_records",
+)
 AUX_BIBCITE_RE = re.compile(r"\\bibcite\{([^}]+)\}\{\{(\d+)\}")
 BIB_ENTRY_RE = re.compile(
     r"@[A-Za-z]+\s*\{\s*([^,\s]+)\s*,", re.MULTILINE
@@ -30,6 +40,14 @@ def load_rows(path: Path) -> list[dict[str, str]]:
             {key: (value or "").strip() for key, value in row.items()}
             for row in csv.DictReader(handle)
         ]
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def add_mapping(
@@ -88,6 +106,23 @@ def build_parser() -> argparse.ArgumentParser:
         default=REPO_ROOT / "data" / "benchmarks.csv",
     )
     parser.add_argument(
+        "--snapshot",
+        type=Path,
+        default=REPO_ROOT / "data" / "manuscript_reference_snapshot.csv",
+        help="committed full-manuscript reference baseline",
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=REPO_ROOT / "metadata" / "manuscript_snapshot.json",
+        help="hash and record-count manifest for the committed snapshot",
+    )
+    parser.add_argument(
+        "--snapshot-schema",
+        type=Path,
+        default=REPO_ROOT / "schema" / "manuscript_reference_snapshot.schema.json",
+    )
+    parser.add_argument(
         "--aux",
         type=Path,
         help="optional LaTeX .aux file for exact numeric-reference validation",
@@ -109,6 +144,9 @@ def main(argv: list[str] | None = None) -> int:
         args.figure5,
         args.supporting_resources,
         args.benchmarks,
+        args.snapshot,
+        args.manifest,
+        args.snapshot_schema,
     ):
         if not path.is_file():
             errors.append(f"missing required data file: {path}")
@@ -121,10 +159,102 @@ def main(argv: list[str] | None = None) -> int:
     figures = load_rows(args.figure5)
     resources = load_rows(args.supporting_resources)
     benchmarks = load_rows(args.benchmarks)
+    snapshot = load_rows(args.snapshot)
+    try:
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        errors.append(f"could not parse {args.manifest}: {exc}")
+        manifest = {}
+    try:
+        snapshot_schema = json.loads(args.snapshot_schema.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        errors.append(f"could not parse {args.snapshot_schema}: {exc}")
+        snapshot_schema = {}
+    if snapshot_schema.get("x-csv", {}).get("header") != list(SNAPSHOT_FIELDS):
+        errors.append(
+            f"{args.snapshot_schema}: x-csv.header disagrees with the snapshot CSV"
+        )
     methods_by_id = {row.get("method_id", ""): row for row in methods}
     resources_by_id = {row.get("resource_id", ""): row for row in resources}
     key_to_ref: dict[str, str] = {}
     ref_to_key: dict[str, str] = {}
+    catalogue_records: dict[str, list[str]] = {}
+
+    snapshot_header = list(snapshot[0]) if snapshot else []
+    if snapshot_header != list(SNAPSHOT_FIELDS):
+        errors.append(
+            f"{args.snapshot}: expected header {','.join(SNAPSHOT_FIELDS)}"
+        )
+    if len(snapshot) != EXPECTED_REFERENCE_COUNT:
+        errors.append(
+            f"{args.snapshot}: expected {EXPECTED_REFERENCE_COUNT} references, "
+            f"found {len(snapshot)}"
+        )
+    if manifest.get("reference_count") != EXPECTED_REFERENCE_COUNT:
+        errors.append(
+            f"{args.manifest}: reference_count must be {EXPECTED_REFERENCE_COUNT}"
+        )
+    if manifest.get("reference_snapshot_sha256") != sha256(args.snapshot):
+        errors.append(
+            f"{args.manifest}: reference_snapshot_sha256 does not match {args.snapshot}"
+        )
+    expected_counts = {
+        "named_methods": sum(row.get("entry_type") == "method" for row in methods),
+        "context_entries": sum(
+            row.get("entry_type") == "cross_mechanism_anchor" for row in methods
+        ),
+        "catalogue_entries": len(methods),
+        "supporting_resources": len(resources),
+        "benchmarks": len(benchmarks),
+        "figure5_mappings": len(figures),
+    }
+    if manifest.get("catalogue_counts") != expected_counts:
+        errors.append(
+            f"{args.manifest}: catalogue_counts are stale; expected {expected_counts}"
+        )
+    source_hashes = manifest.get("source_sha256", {})
+    if set(source_hashes) != {"aux", "bbl", "bib", "pdf", "tex"} or any(
+        not re.fullmatch(r"[0-9a-f]{64}", str(value))
+        for value in source_hashes.values()
+    ):
+        errors.append(
+            f"{args.manifest}: source_sha256 must contain five lowercase SHA-256 hashes"
+        )
+    snapshot_key_to_ref: dict[str, str] = {}
+    snapshot_ref_to_key: dict[str, str] = {}
+    snapshot_by_key: dict[str, dict[str, str]] = {}
+    for index, row in enumerate(snapshot, start=2):
+        source = f"{args.snapshot}:{index}"
+        key = row.get("bib_key", "")
+        ref = normalize_ref(row.get("manuscript_ref", ""))
+        if not key or not ref or not row.get("year", "") or not row.get(
+            "paper_title", ""
+        ):
+            errors.append(f"{source}: required snapshot metadata is blank")
+            continue
+        add_mapping(
+            key,
+            ref,
+            source,
+            snapshot_key_to_ref,
+            snapshot_ref_to_key,
+            errors,
+        )
+        if key in snapshot_by_key:
+            errors.append(f"{source}: duplicate snapshot bib_key {key!r}")
+        snapshot_by_key[key] = row
+    expected_refs = {str(number) for number in range(1, EXPECTED_REFERENCE_COUNT + 1)}
+    if set(snapshot_ref_to_key) != expected_refs:
+        missing = sorted(expected_refs - set(snapshot_ref_to_key), key=int)
+        extra = sorted(set(snapshot_ref_to_key) - expected_refs, key=int)
+        if missing:
+            errors.append(
+                f"{args.snapshot}: missing numeric references {', '.join(missing)}"
+            )
+        if extra:
+            errors.append(
+                f"{args.snapshot}: unexpected numeric references {', '.join(extra)}"
+            )
 
     for index, row in enumerate(methods, start=2):
         add_mapping(
@@ -135,6 +265,10 @@ def main(argv: list[str] | None = None) -> int:
             ref_to_key,
             errors,
         )
+        if row.get("bib_key", ""):
+            catalogue_records.setdefault(row["bib_key"], []).append(
+                f"method:{row.get('method_id', '')}"
+            )
 
     for path, rows in (
         (args.supporting_resources, resources),
@@ -149,6 +283,12 @@ def main(argv: list[str] | None = None) -> int:
                 ref_to_key,
                 errors,
             )
+            if row.get("bib_key", ""):
+                kind = "resource" if path == args.supporting_resources else "benchmark"
+                id_field = "resource_id" if kind == "resource" else "benchmark_id"
+                catalogue_records.setdefault(row["bib_key"], []).append(
+                    f"{kind}:{row.get(id_field, '')}"
+                )
 
     for index, row in enumerate(figures, start=2):
         method_id = row.get("method_id", "")
@@ -194,6 +334,61 @@ def main(argv: list[str] | None = None) -> int:
             errors,
         )
 
+    if key_to_ref != snapshot_key_to_ref:
+        missing = sorted(set(snapshot_key_to_ref) - set(key_to_ref))
+        extra = sorted(set(key_to_ref) - set(snapshot_key_to_ref))
+        if missing:
+            errors.append(
+                "catalogue is missing manuscript bibliography keys: "
+                + ", ".join(missing)
+            )
+        if extra:
+            errors.append(
+                "catalogue contains keys absent from the manuscript snapshot: "
+                + ", ".join(extra)
+            )
+        for key in sorted(set(key_to_ref) & set(snapshot_key_to_ref)):
+            if key_to_ref[key] != snapshot_key_to_ref[key]:
+                errors.append(
+                    f"{key!r}: catalogue has [{key_to_ref[key]}], snapshot has "
+                    f"[{snapshot_key_to_ref[key]}]"
+                )
+
+    for path, rows, kind, id_field in (
+        (args.methods, methods, "method", "method_id"),
+        (
+            args.supporting_resources,
+            resources,
+            "resource",
+            "resource_id",
+        ),
+        (args.benchmarks, benchmarks, "benchmark", "benchmark_id"),
+    ):
+        for index, row in enumerate(rows, start=2):
+            key = row.get("bib_key", "")
+            if not key:
+                continue
+            snapshot_row = snapshot_by_key.get(key)
+            if snapshot_row is None:
+                continue
+            source = f"{path}:{index}"
+            if row.get("year", "") != snapshot_row.get("year", ""):
+                errors.append(
+                    f"{source}: year disagrees with snapshot for {key!r}"
+                )
+            if row.get("paper_title", "") != snapshot_row.get("paper_title", ""):
+                errors.append(
+                    f"{source}: paper_title disagrees with snapshot for {key!r}"
+                )
+
+    for key, snapshot_row in snapshot_by_key.items():
+        expected_records = ";".join(sorted(catalogue_records.get(key, [])))
+        if snapshot_row.get("catalogue_records", "") != expected_records:
+            errors.append(
+                f"{args.snapshot}: catalogue_records for {key!r} are stale; expected "
+                f"{expected_records!r}"
+            )
+
     if bool(args.aux) != bool(args.bib):
         errors.append("--aux and --bib must be supplied together")
     elif args.aux and args.bib:
@@ -204,7 +399,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.aux.is_file() and args.bib.is_file():
             aux_map = parse_aux(args.aux)
             bib_keys = parse_bib(args.bib)
-            for key, ref in sorted(key_to_ref.items()):
+            if aux_map != snapshot_key_to_ref:
+                errors.append(
+                    "compiled .aux bibliography mapping differs from the committed "
+                    "manuscript snapshot"
+                )
+            for key, ref in sorted(snapshot_key_to_ref.items()):
                 if key not in bib_keys:
                     errors.append(f"bibliography key {key!r} is absent from {args.bib}")
                 compiled_ref = aux_map.get(key)
@@ -222,7 +422,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Bibliography check failed: {len(errors)} error(s).", file=sys.stderr)
         return 1
 
-    source_note = "internal CSV mapping"
+    source_note = "committed 157-reference manuscript snapshot"
     if args.aux and args.bib:
         source_note += ", .aux numbering, and .bib keys"
     print(

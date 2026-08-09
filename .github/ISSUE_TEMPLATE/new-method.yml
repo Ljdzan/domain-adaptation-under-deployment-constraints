@@ -1,0 +1,72 @@
+name: Propose a missing in-scope item
+description: Report a method, anchor, resource, or benchmark that is traceable to the current manuscript snapshot.
+title: "[Missing item]: "
+labels:
+  - catalogue
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository follows the manuscript rather than accepting an unbounded DA reading list. Please identify an explicit manuscript location or bibliography key and use primary sources.
+  - type: dropdown
+    id: record_table
+    attributes:
+      label: Proposed record table
+      options:
+        - Named method or cross-mechanism anchor
+        - Supporting resource
+        - Benchmark or dataset
+        - Figure-label mapping
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Canonical name
+      placeholder: Use the name or acronym claimed by the primary paper.
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Complete primary-paper title
+    validations:
+      required: true
+  - type: input
+    id: paper_url
+    attributes:
+      label: Primary-paper URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: manuscript_location
+    attributes:
+      label: Manuscript location or bibliography key
+      placeholder: "For example: Figure 6, Table 5, Section 4.3, or ref42"
+    validations:
+      required: true
+  - type: textarea
+    id: classification
+    attributes:
+      label: Proposed classification
+      description: For a method, include entry type, paradigm, regime, task, modality, and all four axis values. For another table, give its type and manuscript role.
+    validations:
+      required: true
+  - type: textarea
+    id: code_evidence
+    attributes:
+      label: Official-code URL and provenance evidence
+      description: Explain how the project is tied to the authors, institution, paper, or official project page. Leave the URL blank if not verified.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope and evidence checks
+      options:
+        - label: I confirmed that this item is explicitly traceable to the current manuscript snapshot.
+          required: true
+        - label: I used the primary paper rather than a secondary list or arbitrary reimplementation.
+          required: true
+        - label: I understand that an unverified code link must not be presented as official.
+          required: true

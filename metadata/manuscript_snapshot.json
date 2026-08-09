@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "repository_version": "1.1.0",
+  "manuscript_title": "Domain Adaptation Under Deployment Constraints: A Unified Four-Axis Space, Evolutionary Paradigms, and System-Level Crises",
+  "compiled_on": "2026-08-04",
+  "curated_on": "2026-08-09",
+  "reference_count": 157,
+  "catalogue_counts": {
+    "named_methods": 92,
+    "context_entries": 10,
+    "catalogue_entries": 102,
+    "supporting_resources": 46,
+    "benchmarks": 11,
+    "figure5_mappings": 13
+  },
+  "source_sha256": {
+    "aux": "4c885bb25074250154b2a264ce6c674ec7f30d4c81a1f5f7334638407625d485",
+    "bbl": "f011756b2e54e9ef19c67fecafd3b63f97e69373261e4ad56f7fd8188f4658ad",
+    "bib": "303642b7649127391739f292c816e35f88a40d83024270267a724adaa75c03f2",
+    "pdf": "ecc12108ca711d0b04a833d9484d635e8fd48565bb72f8f6126f63592e4a1ed8",
+    "tex": "718b69f040cd987c6d308cdc34cde48653e1d6e27163d96e1a405b7af3963202"
+  },
+  "reference_snapshot_sha256": "3ecabee8d89d77a38878caf206b1e60baaddea7b563793672d996c49f8242825",
+  "scope_note": "Only derived metadata and cryptographic hashes are published; manuscript source files are not included in this repository."
+}

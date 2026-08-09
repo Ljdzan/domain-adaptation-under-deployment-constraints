@@ -74,7 +74,7 @@
       "x-controlled-values": ["classification", "semantic_segmentation", "object_detection", "re_identification", "general"]
     },
     "modality": {
-      "enum": ["vision", "vision_language", "multimodal", "remote_sensing", "medical_imaging", "synthetic_to_real"]
+      "enum": ["vision", "vision_language", "language", "multimodal", "remote_sensing", "medical_imaging", "synthetic_to_real"]
     },
     "bridge_proxy": {
       "$ref": "#/$defs/tokenList"
@@ -241,6 +241,7 @@
       "enum": [
         "official_active",
         "official_archived",
+        "official_deprecated",
         "project_page_only",
         "not_verified",
         "no_public_code",

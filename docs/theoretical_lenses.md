@@ -45,10 +45,11 @@ sequentially. Changes in predicted class frequency, for example, can reflect
 label-prior shift, miscalibration, representation drift, or unknown-class
 contamination.
 
-Repository implication: `shift_factor` should record what a study investigates,
-while `identifiability_assumptions` should record what makes that factor
-actionable. An unlabeled prediction pattern alone must not be presented as proof
-of a particular shift.
+Repository implication: a future experiment-level `shift_factor` field should
+record what a study investigates, while an `identifiability_assumptions` field
+should record what makes that factor actionable. Neither field is implemented
+in the v1.1 method table. An unlabeled prediction pattern alone must not be
+presented as proof of a particular shift.
 
 ### 3. Geometry and Axis 3 compatibility
 
@@ -117,9 +118,9 @@ belong in a future evidence table; they must not be backfilled by assumption.
 | `bridge_proxy` | observable target-facing objective or signal | method paper |
 | `stabilizer` | penalty or trajectory control distinct from the update set | method paper |
 | `feasible_update_set` | parameters or states inside the feasible update set | method paper or official implementation |
-| `proxy_validity_assumptions` | conditions asserted or required for risk coupling | stated theory; otherwise `not_declared` |
+| `proxy_validity_assumptions` | conditions asserted or required for risk coupling | stated theory; otherwise leave unasserted in the future evidence table |
 | `label_space_safeguard` | overlap, unknown, rejection, or asymmetric-mass mechanism | method paper |
-| `identifiability_assumptions` | side information or assumptions used to distinguish shifts | stated analysis; otherwise `not_declared` |
+| `identifiability_assumptions` | side information or assumptions used to distinguish shifts | stated analysis; otherwise leave unasserted in the future evidence table |
 | `monitor_signal` | observable deployment monitor | method paper or protocol |
 | `stop_reset_policy` | fixed, stop, freeze, rollback, or reset rule | method paper or protocol |
 | `theory_status` | theorem, bound, diagnostic argument, heuristic, or none stated | primary source, with a precise citation |

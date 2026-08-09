@@ -74,8 +74,10 @@ The four axes describe what is observable and permissible. They do not, by
 themselves, identify what changed in the data-generating process. The manuscript
 separately considers changes in the input marginal, label prior,
 class-conditional or semantic relationship, label support, and temporal target
-distribution. A repository record should therefore keep `shift_factor` separate
-from the four axis fields and allow more than one value.
+distribution. The current method catalogue does **not** implement a
+`shift_factor` column because one method can cover several experiments with
+different shifts. A future experiment-level table should store shift factors
+separately from the four axis fields and allow more than one value.
 
 ## Mapping to repository records
 
@@ -86,7 +88,7 @@ lossless record of every experiment reported by a paper.
 
 | Current field | Manuscript concept | Representation rule |
 |---|---|---|
-| `axis_1_target_supervision` | Axis 1 | controlled, semicolon-delimited method-level settings; explicit text-only, no-target-data, and not-applicable states prevent false target-data assumptions for cross-mechanism anchors |
+| `axis_1_target_supervision` | Axis 1 | controlled, semicolon-delimited method-level settings; explicit text-only, no-target-data, and not-applicable states prevent false target-data assumptions for context entries |
 | `axis_2_source_access` | Axis 2 | raw/multiple/federated source access, source model, generated source, or pretrained prior |
 | `axis_3_label_space` | Axis 3 | closed, partial, open, universal, category shift, mixed, or not applicable |
 | `axis_4_target_protocol` | Axis 4 | offline/test batch, per-sample test update, online/continual stream, federated rounds, no-update inference, mixed, unspecified, or not applicable |
@@ -118,7 +120,9 @@ primary regime in the [generated catalogue](../generated/METHODS.md).
   performance.
 - A paper may evaluate several points in the space. One method row cannot
   replace experiment-level metadata.
-- Missing information must be recorded as `not_declared`, not guessed from a
-  method family.
+- Missing information must use the field-specific token documented in the data
+  dictionary (`unspecified`, `mixed_or_unspecified`, `not_specified`,
+  `not_reported`, or `not_applicable`); it must not be guessed from a method
+  family. A universal `not_declared` token is not implemented in v1.1.
 - Numerical reference labels are revision-specific. Stable bibliography keys
   in the method index should be used when synchronizing a later manuscript.

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ljdzan/domain-adaptation-under-deployment-constraints/schema/figure5_mapping.schema.json",
+  "title": "Figure 5 label mapping record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "figure_order", "figure5_label", "method_id", "supporting_resource_id",
+    "canonical_name", "displayed_ref", "current_ref", "bib_key",
+    "mapping_status", "figure_marker_paradigm", "catalogue_paradigm",
+    "figure_marker_label_space", "figure_marker_components", "zone", "notes"
+  ],
+  "properties": {
+    "figure_order": {"type": "integer", "minimum": 1},
+    "figure5_label": {"type": "string", "minLength": 1},
+    "method_id": {"type": "string"},
+    "supporting_resource_id": {"type": "string"},
+    "canonical_name": {"type": "string", "minLength": 1},
+    "displayed_ref": {"type": "string"},
+    "current_ref": {"type": "string"},
+    "bib_key": {"type": "string"},
+    "mapping_status": {"enum": ["exact", "label_corrected", "alias_resolved", "bibliography_unmapped", "prior_only"]},
+    "figure_marker_paradigm": {"enum": ["A", "B", "C", "D", "A/C", "B/C", "C/D"]},
+    "catalogue_paradigm": {"type": "string"},
+    "figure_marker_label_space": {"type": "string", "minLength": 1},
+    "figure_marker_components": {"type": "string", "minLength": 1},
+    "zone": {"enum": ["zone_i_old_world", "zone_ii_source_free", "zone_iii_frontier"]},
+    "notes": {"type": "string"}
+  },
+  "x-csv": {
+    "header": ["figure_order", "figure5_label", "method_id", "supporting_resource_id", "canonical_name", "displayed_ref", "current_ref", "bib_key", "mapping_status", "figure_marker_paradigm", "catalogue_paradigm", "figure_marker_label_space", "figure_marker_components", "zone", "notes"],
+    "delimiter": ",",
+    "nullEncoding": ""
+  }
+}

@@ -8,6 +8,11 @@ on:
       - "generated/**"
       - "scripts/**"
       - "schema/**"
+      - "metadata/**"
+      - "tests/**"
+      - "docs/**"
+      - "*.md"
+      - ".github/ISSUE_TEMPLATE/**"
       - "CITATION.cff"
       - ".github/workflows/validate.yml"
   pull_request:
@@ -16,6 +21,11 @@ on:
       - "generated/**"
       - "scripts/**"
       - "schema/**"
+      - "metadata/**"
+      - "tests/**"
+      - "docs/**"
+      - "*.md"
+      - ".github/ISSUE_TEMPLATE/**"
       - "CITATION.cff"
       - ".github/workflows/validate.yml"
   schedule:
@@ -49,6 +59,9 @@ jobs:
       - name: Validate catalogue schema and cross-references
         run: python scripts/validate_data.py
 
+      - name: Run semantic regression tests
+        run: python -m unittest discover -s tests -v
+
       - name: Validate bibliography mapping
         run: python scripts/check_bibliography.py
 
@@ -59,10 +72,10 @@ jobs:
         run: cffconvert --validate
 
       - name: Regenerate catalogue views
-        run: python scripts/generate_markdown.py
+        run: python scripts/generate_markdown.py --check
 
-      - name: Reject stale generated Markdown
-        run: git diff --exit-code -- generated/METHODS.md generated/FIGURE5.md
+      - name: Reject uncommitted generated-view drift
+        run: git diff --exit-code -- generated/
 
   live-links:
     name: Advisory live-link audit
@@ -80,4 +93,12 @@ jobs:
 
       - name: Probe paper and project links
         continue-on-error: true
-        run: python scripts/check_links.py --online --strict --workers 16 --timeout 8 --retries 0
+        run: python scripts/check_links.py --online --strict --workers 8 --timeout 10 --retries 1 --json-output link-report.json
+
+      - name: Upload actionable link report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-link-report
+          path: link-report.json
+          if-no-files-found: warn

@@ -1,0 +1,158 @@
+manuscript_ref,bib_key,year,paper_title,catalogue_records
+1,ref1,2021,Domain Adaptation for Medical Image Analysis: A Survey,resource:sr-medical-da-survey
+2,ref2,2022,Generalizing to Unseen Domains: A Survey on Domain Generalization,resource:sr-domain-generalization-survey
+3,ref3,2010,A Theory of Learning from Different Domains,resource:sr-da-theory
+4,ref4,2020,A Survey on Domain Adaptation Theory: Learning Bounds and Theoretical Guarantees,resource:sr-da-theory-survey
+5,ref5,2014,Domain Adaptation and Sample Bias Correction Theory and Algorithm for Regression,resource:sr-regression-sample-bias-correction
+6,ref84,2019,On Learning Invariant Representations for Domain Adaptation,resource:sr-invariant-representation
+7,ref88,2016,A New PAC-Bayesian Perspective on Domain Adaptation,resource:sr-pac-bayes-da
+8,ref6,2011,What You Saw Is Not What You Get: Domain Adaptation Using Asymmetric Kernel Transforms,method:m-asymmetric-kernel-transform
+9,ref7,2011,Domain Adaptation via Transfer Component Analysis,method:m-tca
+10,ref8,2015,Learning Transferable Features with Deep Adaptation Networks,method:m-dan
+11,ref10,2016,Deep CORAL: Correlation Alignment for Deep Domain Adaptation,method:m-deep-coral
+12,ref11,2016,Domain-Adversarial Training of Neural Networks,method:m-dann
+13,ref12,2017,Adversarial Discriminative Domain Adaptation,method:m-adda
+14,ref13,2018,Conditional Adversarial Domain Adaptation,method:m-cdan
+15,ref14,2018,Maximum Classifier Discrepancy for Unsupervised Domain Adaptation,method:m-mcd
+16,ref15,2018,A DIRT-T Approach to Unsupervised Domain Adaptation,method:m-dirt-t
+17,ref78,2016,Domain Separation Networks,method:m-dsn
+18,ref16,2016,Optimal Transport for Domain Adaptation,method:m-ot-for-da
+19,ref17,2018,DeepJDOT: Deep Joint Distribution Optimal Transport for Unsupervised Domain Adaptation,method:m-deepjdot
+20,ref18,2013,Sinkhorn Distances: Lightspeed Computation of Optimal Transport,resource:sr-sinkhorn
+21,ref21,2017,Unpaired Image-to-Image Translation Using Cycle-Consistent Adversarial Networks,method:m-cyclegan
+22,ref22,2018,CyCADA: Cycle-Consistent Adversarial Domain Adaptation,method:m-cycada
+23,ref23,2020,FDA: Fourier Domain Adaptation for Semantic Segmentation,method:m-fda
+24,ref24,2020,Do We Really Need to Access the Source Data? Source Hypothesis Transfer for Unsupervised Domain Adaptation,method:m-shot
+25,ref25,2020,Universal Source-Free Domain Adaptation,method:m-universal-sfda
+26,ref26,2021,Source-Free Domain Adaptation for Semantic Segmentation,method:m-sfda-for-semantic-segmentation
+27,ref28,2025,Revisiting Source-Free Domain Adaptation: a New Perspective via Uncertainty Control,method:m-uncertainty-controlled-sfda
+28,ref29,2020,Tent: Fully Test-Time Adaptation by Entropy Minimization,method:m-tent
+29,ref30,2022,Continual Test-Time Domain Adaptation,method:m-cotta
+30,ref31,2022,Efficient Test-Time Model Adaptation without Forgetting,method:m-eata
+31,ref32,2022,Parameter-Free Online Test-Time Adaptation,method:m-lame
+32,ref33,2025,Adapt in the Wild: Test-Time Entropy Minimization with Sharpness and Feature Regularization,method:m-sar
+33,ref34,2023,EcoTTA: Memory-Efficient Continual Test-Time Adaptation Via Self-Distilled Regularization,method:m-ecotta
+34,ref35,2022,Memo: Test Time Robustness Via Adaptation and Augmentation,method:m-memo
+35,ref36,2020,Test-Time Training with Self-Supervision for Generalization under Distribution Shifts,method:m-ttt
+36,ref37,2023,SoTTA: Robust Test-Time Adaptation on Noisy Data Streams,method:m-sotta
+37,ref38,2023,Robust Test-Time Adaptation in Dynamic Scenarios,method:m-rotta
+38,ref39,2022,Revisiting Realistic Test-Time Training: Sequential Inference and Adaptation by Anchored Clustering,method:m-ttac
+39,ref40,2022,Test-Time Adaptation via Conjugate Pseudo-Labels,method:m-conjugate-pseudo-label-tta
+40,ref41,2022,Improving Test-Time Adaptation via Shift-Agnostic Weight Regularization and Nearest Source Prototypes,method:m-swr-nsp
+41,ref42,2023,Feature Alignment and Uniformity for Test-Time Adaptation,method:m-mslc-tsd
+42,ref43,2024,A Versatile Framework for Continual Test-Time Domain Adaptation: Balancing Discriminability and Generalizability,method:m-continual-tta-framework
+43,ref44,2023,On Pitfalls of Test-Time Adaptation,resource:sr-tta-pitfalls
+44,ref45,2012,Toward Open Set Recognition,resource:sr-open-set-recognition
+45,ref46,2018,Partial Adversarial Domain Adaptation,method:m-pada
+46,ref47,2018,Open Set Domain Adaptation by Backpropagation,method:m-open-set-domain-adaptation-by-backpropagation
+47,ref48,2022,Geometric Anchor Correspondence Mining with Uncertainty Modeling for Universal Domain Adaptation,method:m-geometric-anchor-correspondence-mining
+48,ref49,2020,Learning to Detect Open Classes for Universal Domain Adaptation,method:m-learning-to-detect-open-classes-for-universal-da
+49,ref50,2024,Unveiling the Unknown: Unleashing the Power of Unknown to Known in Open-Set Source-Free Domain Adaptation,method:m-open-set-sfda
+50,ref51,2017,A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks,resource:sr-ood-baseline
+51,ref52,2018,Reducing Network Agnostophobia,resource:sr-network-agnostophobia
+52,ref53,2019,Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift,resource:sr-uncertainty-shift
+53,ref54,2017,On Calibration of Modern Neural Networks,resource:sr-calibration
+54,ref55,2021,A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification,resource:sr-conformal
+55,ref56,2021,Learning Transferable Visual Models from Natural Language Supervision,resource:sr-clip
+56,ref57,2025,A Survey on Efficient Vision-Language Models,resource:sr-efficient-vlm-survey
+57,ref58,2022,Conditional Prompt Learning for Vision-Language Models,method:m-cocoop
+58,ref59,2022,Visual Prompt Tuning,method:m-vpt
+59,ref60,2022,LoRA: Low-Rank Adaptation of Large Language Models,method:m-lora
+60,ref61,2024,CLIP-Adapter: Better Vision-Language Models with Feature Adapters,method:m-clip-adapter
+61,ref62,2022,Test-Time Prompt Tuning for Zero-Shot Generalization in Vision-Language Models,method:m-tpt
+62,refa1,2025,Advances in Multimodal Adaptation and Generalization: From Traditional Approaches to Foundation Models,resource:sr-multimodal-adaptation-survey
+63,refa2,2024,Test-Time Adaptation Against Multi-Modal Reliability Bias,method:m-multimodal-reliability-bias-tta
+64,refa3,2025,Prompt Injection Attacks on Vision Language Models in Oncology,resource:sr-prompt-injection-oncology
+65,refa4,2024,AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents,resource:sr-agentdojo
+66,refa5,2026,A Survey on Evaluation of LLM-based Agents,resource:sr-llm-agent-evaluation-survey
+67,ref63,2024,Vision-Language Models for Vision Tasks: A Survey,resource:sr-vlm-vision-survey
+68,ref64,2024,Efficient Test-Time Adaptation of Vision-Language Models,method:m-tda
+69,ref65,2024,Each Test Image Deserves a Specific Prompt: Continual Test-Time Adaptation for 2D Medical Image Segmentation,method:m-vptta
+70,ref66,2025,Noisy Test-Time Adaptation in Vision-Language Models,method:m-noisy-vlm-tta
+71,ref9,2009,A Survey on Transfer Learning,resource:sr-transfer-learning-survey
+72,ref67,2010,Adapting Visual Category Models to New Domains,resource:sr-early-visual-da
+73,ref68,2012,A Kernel Two-Sample Test,resource:sr-mmd
+74,ref77,2019,Semi-Supervised Domain Adaptation via Minimax Entropy,method:m-mme
+75,ref69,2019,Moment Matching for Multi-Source Domain Adaptation,benchmark:ds-domainnet;method:m-m3sda
+76,ref70,2024,Source-Free Domain Adaptation with Frozen Multimodal Foundation Model,method:m-frozen-multimodal-fm-sfda
+77,ref71,2024,LEAD: Learning Decomposition for Source-Free Universal Domain Adaptation,method:m-lead
+78,ref73,2018,Detecting and Correcting for Label Shift with Black Box Predictors,resource:sr-bbse
+79,ref89,2019,Support and Invertibility in Domain-Invariant Representations,resource:sr-support-invertibility
+80,ref75,2023,Domain Adaptation via Prompt Learning,method:m-dapl
+81,ref76,2023,AD-CLIP: Adapting Domains in Prompt Space Using CLIP,method:m-ad-clip
+82,ref127,2024,Towards Reliable Model Selection for Unsupervised Domain Adaptation: An Empirical Study and a Certified Baseline,resource:sr-reliable-uda-selection
+83,ref136,2022,Benchmarking Validation Methods for Unsupervised Domain Adaptation,resource:sr-uda-validation-benchmark
+84,ref137,2019,Towards Accurate Model Selection in Deep Unsupervised Domain Adaptation,resource:sr-accurate-uda-selection
+85,ref94,2024,Cross-Device Collaborative Test-Time Adaptation,method:m-cross-device-collaborative-tta
+86,ref130,2021,FedBN: Federated Learning on Non-IID Features via Local Batch Normalization,method:m-fedbn
+87,ref131,2024,Efficiently Assemble Normalization Layers and Regularization for Federated Domain Generalization,method:m-federated-normalization-and-regularization
+88,ref132,2024,Feature Diversification and Adaptation for Federated Domain Generalization,method:m-federated-feature-diversification-and-adaptation
+89,ref72,2023,PODA: Prompt-Driven Zero-Shot Domain Adaptation,method:m-poda
+90,ref79,2024,Domain-Agnostic Mutual Prompting for Unsupervised Domain Adaptation,method:m-domain-agnostic-mutual-prompting
+91,ref80,2024,Unified Language-Driven Zero-Shot Domain Adaptation,method:m-unified-language-driven-zsda
+92,ref81,2023,PADCLIP: Pseudo-Labeling with Adaptive Debiasing in CLIP for Unsupervised Domain Adaptation,method:m-padclip
+93,ref82,2023,Decorate the Newcomers: Visual Domain Prompt for Continual Test-Time Adaptation,method:m-visual-domain-prompt
+94,ref85,2006,Analysis of Representations for Domain Adaptation,resource:sr-representation-analysis-da
+95,ref86,2008,Domain Adaptation with Multiple Sources,resource:sr-multiple-source-da-theory
+96,ref87,2018,Algorithms and Theory for Multiple-Source Adaptation,resource:sr-multiple-source-adaptation-algorithms
+97,ref93,2024,CONTRAST: Continual Multi-Source Adaptation to Dynamic Distributions,method:m-contrast
+98,ref128,2022,Multi-Source Unsupervised Domain Adaptation via Pseudo Target Domain,method:m-pseudo-target-domain
+99,ref129,2023,Subspace Identification for Multi-Source Domain Adaptation,method:m-subspace-identification
+100,ref90,2007,Covariate Shift Adaptation by Importance Weighted Cross Validation,resource:sr-iwcv
+101,ref74,2019,Invariant Risk Minimization,resource:sr-irm
+102,ref91,2018,Unbalanced Optimal Transport: Dynamic and Kantorovich Formulations,resource:sr-unbalanced-ot
+103,ref92,2016,Towards Open Set Deep Networks,method:m-openmax
+104,ref101,2018,Adaptive Batch Normalization for Practical Domain Adaptation,method:m-adabn
+105,ref140,2024,L-TTA: Lightweight Test-Time Adaptation Using a Versatile Stem Layer,method:m-l-tta
+106,ref95,2012,Geodesic Flow Kernel for Unsupervised Domain Adaptation,method:m-gfk
+107,ref96,2013,Unsupervised Visual Domain Adaptation Using Subspace Alignment,method:m-subspace-alignment
+108,ref97,2016,Return of Frustratingly Easy Domain Adaptation,method:m-coral
+109,ref98,2016,Unsupervised Domain Adaptation with Residual Transfer Networks,method:m-rtn
+110,ref99,2018,Multi-Adversarial Domain Adaptation,method:m-mada
+111,ref102,2018,Domain Adaptive Faster R-CNN for Object Detection in the Wild,method:m-domain-adaptive-faster-r-cnn
+112,ref103,2018,Fully Convolutional Adaptation Networks for Semantic Segmentation,method:m-fcns-in-the-wild
+113,ref106,2022,Safe Self-Refinement for Transformer-Based Domain Adaptation,method:m-ssrt
+114,ref100,2016,Deep Reconstruction-Classification Networks for Unsupervised Domain Adaptation,method:m-drcn
+115,ref104,2019,ADVENT: Adversarial Entropy Minimization for Domain Adaptation in Semantic Segmentation,method:m-advent
+116,ref105,2022,Category Contrast for Unsupervised Domain Adaptation in Visual Tasks,method:m-caco
+117,ref107,2022,Robustifying Vision Transformer without Retraining from Scratch by Test-Time Class Conditional Feature Alignment,method:m-cfa
+118,ref20,2025,Unsupervised Domain Adaptation with Hierarchical Masked Dual-Adversarial Network for End-to-End Classification of Multisource Remote Sensing Data,method:m-hierarchical-masked-dual-adversarial-da
+119,ref114,2017,Learning from Simulated and Unsupervised Images through Adversarial Training,method:m-simgan
+120,ref113,2014,Generative Adversarial Nets,resource:sr-gan
+121,ref115,2017,Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World,method:m-domain-randomization
+122,ref116,2020,Dreaming to Distill: Data-Free Knowledge Transfer via DeepInversion,method:m-deepinversion
+123,ref117,2024,Source-Free Domain Adaptation with Diffusion-Guided Source Data Generation,method:m-diffusion-guided-sfda
+124,ref118,2023,Back to the Source: Diffusion-Driven Adaptation to Test-Time Corruption,method:m-dda
+125,ref119,2024,GDA: Generalized Diffusion for Robust Test-Time Adaptation,method:m-gda
+126,ref120,2025,Everything to the Synthetic: Diffusion-driven Test-time Adaptation via Synthetic-Domain Alignment,method:m-sda
+127,ref108,2020,Denoising Diffusion Probabilistic Models,resource:sr-ddpm
+128,ref109,2021,Score-Based Generative Modeling through Stochastic Differential Equations,resource:sr-score-sde
+129,ref110,2022,High-Resolution Image Synthesis with Latent Diffusion Models,resource:sr-latent-diffusion
+130,ref111,2021,Improved Denoising Diffusion Probabilistic Models,resource:sr-improved-ddpm
+131,ref112,2021,Denoising Diffusion Implicit Models,resource:sr-ddim
+132,ref153,2024,PDA: Progressive Domain Adaptation for Semantic Segmentation,method:m-pda
+133,ref154,2024,Preserving Label-Related Domain-Specific Information for Cross-Domain Semantic Segmentation,method:m-ml-fsda
+134,ref157,2026,Frequency-Adaptive Disentanglement and Topological Graph Alignment for Cross-Modal Optical-SAR Ship Re-Identification,method:m-frequency-adaptive-optical-sar-hybrid
+135,ref121,2022,Masked Autoencoders Are Scalable Vision Learners,resource:sr-mae
+136,ref122,2022,Test-Time Training with Masked Autoencoders,method:m-ttt-mae
+137,ref123,2023,Upcycling Models under Domain and Category Shift,method:m-glc
+138,ref83,2018,Self-Ensembling for Visual Domain Adaptation,method:m-self-ensembling-da
+139,ref149,2021,Emerging Properties in Self-Supervised Vision Transformers,resource:sr-dino
+140,ref150,2023,Segment Anything,resource:sr-sam
+141,ref155,2026,Rethinking Domain Adaptive Semantic Segmentation with Vision Foundation Models,method:m-vfm4udass
+142,ref156,2026,Cascaded Interaction and Selective Calibration for Unsupervised Domain Adaptive Semantic Segmentation in Urban Scenes,method:m-cisc
+143,ref151,2024,Test-Time Model Adaptation with Only Forward Passes,method:m-foa
+144,ref152,2025,SNAP: Low-Latency Test-Time Adaptation with Sparse Updates,method:m-snap
+145,ref125,2025,R-TPT: Improving Adversarial Robustness of Vision-Language Models through Test-Time Prompt Tuning,method:m-r-tpt
+146,ref126,2025,Black-Box Test-Time Prompt Tuning for Vision-Language Models,method:m-black-box-tpt
+147,ref134,2021,WILDS: A Benchmark of in-the-Wild Distribution Shifts,benchmark:bm-wilds
+148,ref135,2020,In Search of Lost Domain Generalization,benchmark:bm-domainbed
+149,ref146,2025,SKADA-Bench: Benchmarking Unsupervised Domain Adaptation Methods with Realistic Validation on Diverse Modalities,benchmark:bm-skada-bench
+150,ref147,2024,UDA-Bench: Revisiting Common Assumptions in Unsupervised Domain Adaptation Using a Standardized Framework,benchmark:bm-uda-bench
+151,ref148,2025,In Search of Lost Online Test-Time Adaptation: A Survey,resource:sr-online-tta-survey
+152,ref141,2017,VisDA: The Visual Domain Adaptation Challenge,benchmark:bm-visda-2017
+153,ref142,2016,Playing for Data: Ground Truth from Computer Games,benchmark:ds-gta5
+154,ref143,2016,The SYNTHIA Dataset: A Large Collection of Synthetic Images for Semantic Segmentation of Urban Scenes,benchmark:ds-synthia
+155,ref144,2016,The Cityscapes Dataset for Semantic Urban Scene Understanding,benchmark:ds-cityscapes
+156,ref145,2017,Deep Hashing Network for Unsupervised Domain Adaptation,benchmark:ds-office-home
+157,ref138,2019,Benchmarking Neural Network Robustness to Common Corruptions and Perturbations,benchmark:bm-imagenet-c

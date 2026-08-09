@@ -27,7 +27,7 @@ edit the source CSV files under `data/`; do not hand-edit generated Markdown.
 - Do not replace a missing official implementation with an unverified third-party reimplementation.
 - Do not upload or copy third-party source code into this repository.
 - Record `last_verified` whenever a paper or code URL is added or changed.
-- Use `official_active`, `official_archived`, `project_page_only`,
+- Use `official_active`, `official_archived`, `official_deprecated`, `project_page_only`,
   `not_verified`, `no_public_code`, or `community_only` for `code_status`.
 
 ## Classification policy
@@ -54,6 +54,19 @@ python scripts/check_bibliography.py
 python scripts/generate_markdown.py --check
 python scripts/check_links.py --offline
 ```
+
+The default bibliography command must report all 157 mappings. Maintainers
+preparing a manuscript-synchronized release should also run the exact local
+source check:
+
+```bash
+python scripts/check_bibliography.py --aux /path/to/manuscript.aux --bib /path/to/references.bib
+```
+
+Do not hand-edit `data/manuscript_reference_snapshot.csv` or its manifest.
+Maintainers regenerate them with `scripts/build_reference_snapshot.py` from a
+local manuscript build; the manuscript source files themselves remain outside
+this repository.
 
 The continuous-integration workflow repeats the deterministic checks. Network
 link checks are advisory because publisher sites may rate-limit automated

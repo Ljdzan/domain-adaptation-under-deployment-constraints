@@ -21,23 +21,22 @@ New papers that are relevant to DA but not discussed in the manuscript should
 not be added silently. They require a clearly labeled post-snapshot extension
 or inclusion in a later manuscript/repository release.
 
-## Required entry types
+## Implemented record types
 
-Every record should use one of the following types so that supporting works are
-not misrepresented as standalone DA methods:
+The release uses separate tables instead of forcing every scholarly item into
+one overloaded `entry_type` field:
 
-| `entry_type` | Definition | Examples of roles in this survey |
+| File / field | Implemented values | Purpose |
 |---|---|---|
-| `adaptation_method` | proposes a concrete adaptation procedure for a declared regime | feature-alignment, SFDA, TTA, or prompt-adaptation methods |
-| `hybrid_method` | composes multiple dominant adaptation mechanisms | translation plus alignment; interface adaptation plus self-training |
-| `mechanism_or_interface` | reusable update mechanism that is broader than DA | prompt tuning, adapters, LoRA, normalization updates |
-| `foundation_or_prior` | pretrained model or generative/statistical foundation used by adaptation systems | CLIP, DINO, SAM, GAN, diffusion, MMD, OT |
-| `baseline_or_reference` | non-DA comparator or reference behavior used in a figure or audit | source-only, fixed-interface inference, open-set recognition baseline |
-| `benchmark_or_protocol` | dataset, benchmark, protocol, or reporting template | corruption streams, open/universal splits, selection protocols |
-| `theory_or_evaluation` | theoretical, validation, calibration, pitfall, or audit study | target-risk theory, model-selection studies, evidence audits |
+| `methods.csv` / `entry_type` | `method`, `cross_mechanism_anchor` | Separates named adaptation procedures from interfaces, priors, and baselines needed to interpret the taxonomy. |
+| `supporting_resources.csv` / `resource_type` | statistical/generative foundations, foundation-model priors, uncertainty/calibration, theory, surveys, protocol studies | Keeps supporting works outside the DA-method count. |
+| `benchmarks.csv` / `benchmark_type` | benchmark suite, dataset, corruption benchmark | Keeps evaluation resources separate from algorithms. |
+| `figure5_mapping.csv` / `mapping_status` | exact, corrected label, resolved alias, bibliography-unmapped, prior-only | Preserves what is printed without inventing identities or citations. |
 
-The human-readable index may group these roles for navigation, but the
-machine-readable record should retain the type.
+Hybrid methods remain `entry_type=method`; the composite `paradigm` tokens
+(`A/C`, `B/C`, and `C/D`) express their cross-mechanism placement. This is the
+implemented v1.1 data contract. A richer normalized ontology may be introduced
+in a future major version, but is not implied by the current files.
 
 ## Inclusion requirements
 
@@ -89,8 +88,9 @@ The current Figure 5 mapping illustrates this rule:
 - **TDA** is the canonical paper method behind the descriptive `CLIP-TTA` label;
 - `DINO-FT` denotes a fine-tuning baseline over the DINO prior, not a standalone
   paper title; and
-- a method with no current bibliography mapping remains `not_mapped` until a
-  primary source and manuscript key are explicitly reconciled.
+- a method with no current bibliography mapping remains
+  `bibliography_unmapped` until a primary source and manuscript key are
+  explicitly reconciled.
 
 See the [generated Figure 5 mapping](../generated/FIGURE5.md) for the
 snapshot-specific mapping. This policy
@@ -98,10 +98,13 @@ does not authorize changing the manuscript or silently rewriting its figures.
 
 ## Hybrid classification
 
-The four paradigms are non-exclusive. Store one `primary_paradigm` for stable
-navigation and zero or more `secondary_paradigms` for composed mechanisms. The
-choice should be justified by the dominant update interface and bridge proxy,
-not by publication year or the section in which a citation first appears.
+The four paradigms are non-exclusive. The current schema stores one `paradigm`
+cell using A-D, an explicit composite (`A/C`, `B/C`, or `C/D`), or
+`cross_cutting`. The choice is a curator navigation label justified by the
+dominant update interface and bridge proxy, not by publication year or the
+section in which a citation first appears. Separate primary/secondary paradigm
+fields are a possible future normalization, not a field promised by this
+release.
 
 ## Evidence and claim policy
 
